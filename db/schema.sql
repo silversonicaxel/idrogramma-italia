@@ -51,4 +51,13 @@ CREATE TABLE IF NOT EXISTS sources_health (
   error           TEXT
 );
 
+-- Rotazione del polling per stazione: quando e' stata interrogata
+-- l'ultima volta (fonti con rate limit severo, es. TOS SIR ~1 req/90s).
+CREATE TABLE IF NOT EXISTS station_polls (
+  source     TEXT NOT NULL,
+  station_id TEXT NOT NULL,
+  last_poll  TEXT NOT NULL,
+  PRIMARY KEY (source, station_id)
+);
+
 CREATE INDEX IF NOT EXISTS idx_readings_ts ON readings(ts);

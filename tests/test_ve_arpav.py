@@ -21,23 +21,23 @@ class _FakeResp:
         return {"data": json.loads(FIXTURE.read_text())["data"]}
 
 
-def _harvest_da_fixture():
+def _harvest_da_fixture(con):
     conn = VeArpav()
     conn.session = requests.Session()
     conn.session.get = lambda url, timeout: _FakeResp()   # niente rete nei test
     data = conn.session.get(None, None).json()["data"]
-    return data, conn.harvest()
+    return data, conn.harvest(con)
 
 
-def test_parse_risposta_reale():
-    data, h = _harvest_da_fixture()
+def test_parse_risposta_reale(con):
+    data, h = _harvest_da_fixture(con)
     assert len(h.stations) == len(data)
     assert len(h.readings) == sum(1 for r in data if r["livello"] is not None)
     assert all(r.level_m is not None for r in h.readings)
 
 
-def test_coordinate_e_ids():
-    data, h = _harvest_da_fixture()
+def test_coordinate_e_ids(con):
+    data, h = _harvest_da_fixture(con)
     malcontenta = next(s for s in h.stations if s.name == "A7P - Malcontenta")
     raw = next(r for r in data if r["nome_stazione"] == "A7P - Malcontenta")
     assert malcontenta.station_id == str(raw["codseqst"])
@@ -46,15 +46,15 @@ def test_coordinate_e_ids():
     assert 44 < malcontenta.lat < 47 and 10 < malcontenta.lon < 14   # sanity: nel Veneto
 
 
-def test_ora_locale_diventa_utc():
-    data, h = _harvest_da_fixture()
+def test_ora_locale_diventa_utc(con):
+    data, h = _harvest_da_fixture(con)
     raw = next(r for r in data if r["nome_stazione"] == "A7P - Malcontenta")
     lettura = next(r for r in h.readings if r.station_id == str(raw["codseqst"]))
     # dataora "2026-11-17T07:00:00" e' ora Europe/Rome (CET, +1) -> 06:00Z
     assert lettura.ts.strftime("%Y-%m-%dT%H:%M:%SZ") == "2026-11-17T06:00:00Z"
 
 
-def test_livelli_negativi_riferiti_zero_locale():
-    _, h = _harvest_da_fixture()
+def test_livelli_negativi_riferiti_zero_locale(con):
+    _, h = _harvest_da_fixture(con)
     # diversi zero locali veneti sono sotto il livello del mare (es. Adige a Badia Polesine)
     assert any(r.level_m < 0 for r in h.readings)

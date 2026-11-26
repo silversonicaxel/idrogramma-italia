@@ -171,9 +171,13 @@ sources:
     portale: https://www.sir.toscana.it/idrometria-pub
     licenza: "Fonte: Regione Toscana — SIR (sir.toscana.it); licenza non dichiarata per questo endpoint, citare la fonte"
     note: >
-      rete idrometrica del SIR (~195 stazioni idro); le soglie idrometriche
-      di riferimento 1 e 2 del CFR non sono esposte dall'API (documenti PDF
-      del CFR), da integrare eventualmente in futuro (URL verificato)
+      rete idrometrica del SIR (~195 stazioni idro); l'endpoint dei
+      dettagli e' limitato da nginx a ~1 richiesta ogni ~90s (429 senza
+      Retry-After, da qualunque IP): il connector interroga a fette con
+      rotazione (station_polls) e budget di tempo, la rete resta coperta
+      in ~7h; le soglie idrometriche di riferimento 1 e 2 del CFR non
+      sono esposte dall'API (documenti PDF del CFR), da integrare
+      eventualmente in futuro (URL verificato)
 
   - id: tre
     regione: Trentino

@@ -16,6 +16,7 @@ risponde in JSON con ~120 stazioni LIDRO. Dettagli scoperti sul campo:
 """
 from __future__ import annotations
 
+import sqlite3
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -34,7 +35,7 @@ class VeArpav(Connector):
     def __init__(self, session: requests.Session | None = None):
         self.session = session or requests.Session()
 
-    def harvest(self) -> Harvest:
+    def harvest(self, con: sqlite3.Connection) -> Harvest:
         resp = self.session.get(FEED_URL, timeout=30)
         resp.raise_for_status()
         rows = resp.json()["data"]

@@ -36,7 +36,7 @@ def harvest() -> None:
     for source_id in ENABLED:
         connector = REGISTRY[source_id]()
         try:
-            result = connector.harvest()
+            result = connector.harvest(con)
             nuovi = db.save_harvest(con, result)
             db.save_health(con, source_id, ok=True, n_readings=len(result.readings))
             print(

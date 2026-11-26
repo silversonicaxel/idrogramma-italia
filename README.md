@@ -60,7 +60,10 @@ negativi. Dati ARPAV — citare sempre la fonte.
 
 **Toscana** — SIR (sir.toscana.it/idrometria-pub), rete idrometrica
 ~195 stazioni; JSON via chiamata per stazione; dataora locale
-Europe/Rome convertita in UTC. Dati Regione Toscana — citare la fonte.
+Europe/Rome convertita in UTC. L'endpoint dei dettagli è limitato da
+nginx a ~1 richiesta ogni ~90s (429): l'harvest gira le stazioni a
+fette (rotazione con libro `station_polls`, la rete è coperta in ~7h).
+Dati Regione Toscana — citare la fonte.
 
 Le altre regioni sono censite in `registry/sources.yaml` con stato
 `pianificata`: aggiungerle = un connector in `connectors/` + una riga
@@ -75,9 +78,10 @@ in `pipeline.py`.
 
 ## Roadmap (in ordine di priorità)
 
-1. **Harvest Toscana locale** — l'API SIR blocca gli IP datacenter (429 su
-   GitHub Actions): job locale sul Mac (launchd/cron, orario) + push. Il
-   connector è pronto, manca solo il job.
+1. ~~**Harvest Toscana locale**~~ — **risolto in Actions** (nov 2026): il 429
+   di SIR non è un blocco degli IP datacenter ma un rate limit ~1 req/90s
+   valido per qualunque IP (misurato anche da rete domestica). Il connector
+   TOS ora ruota le stazioni a fette con budget di tempo: nessun job locale.
 2. **Backfill storici** — Dext3r per l'ER e archivi open-data ARPAV per il
    Veneto: accendono i percentili storici, la feature unica del sito.
    NOTA (2026-11-23): AllertaMeteo serve solo ~56h di serie (verificato:
@@ -94,8 +98,8 @@ in `pipeline.py`.
    medie giornaliere; migrazione su Cloudflare D1 al go-live.
 7. **Nuove regioni** — una alla volta, priorità alle API documentate e
    permissive (Lombardia ARPA Socrata, Liguria CFMeteo, Umbria CKAN);
-   quelle che bloccano gli IP datacenter seguiranno il modello Toscana
-   (harvest locale).
+   quelle con rate limit severi seguiranno il modello Toscana
+   (rotazione a fette dentro il connector).
 8. **Go-live Cloudflare** — Pages + D1 + cron esterno deterministico
    (sostituisce lo scheduler GitHub, che drifta di ore).
 9. **Bot Telegram** per le allerte.

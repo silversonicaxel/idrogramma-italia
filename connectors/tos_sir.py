@@ -9,7 +9,14 @@ API del portale sir.toscana.it, scoperta dal traffico della pagina
     -> gruppi per sensore; per le idrometriche c'e' il gruppo "idro":
        {"date": "20/11/2026 23:30:00", "value": "0.31"} — dataora locale
        italiana (Europe/Rome) senza offset, valore come stringa
-  - una chiamata per stazione: 195 richieste per harvest (~1 min)
+  - nginx limita l'endpoint station a ~1 richiesta ogni ~90s con un 429
+    senza Retry-After (misurato nov 2026; vale da qualunque IP, non solo
+    dai runner Actions). Uno sweep completo di 195 stazioni costa ore:
+    per questo l'harvest lavora a fette — a ogni run interroga le
+    stazioni piu' vecchie del libro station_polls e si ferma al budget
+    di tempo BUDGET_SEC (< cadenza harvest di 30'). Col cron di 30' la
+    rete resta coperta in ~7h; se SIR allenta il limite le richieste
+    passano a distanza di PAUSA_BASE e una sola run copre tutto.
   - nessun endpoint storico pubblico trovato -> nessun catch_up (il
     valore del dettaglio e' solo l'ultimo snapshot orario di ARPAV/CFR)
   - soglie non esposte -> None (le soglie Toscana sono documenti del CFR,
@@ -18,17 +25,22 @@ API del portale sir.toscana.it, scoperta dal traffico della pagina
 """
 from __future__ import annotations
 
+import sqlite3
 import time
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
 import requests
 
+from core import db
 from .base import Connector, Harvest, Reading, Station
 
 FEED_URL = "https://www.sir.toscana.it/monitoraggio/actions.php"
 ROMEO_TZ = ZoneInfo("Europe/Rome")   # il feed non porta l'offset
-PAUSA_SEC = 0.8                      # l'API SIR ha rate limiting (429 oltre)
+PAUSA_BASE = 2.0                     # pausa tra stazioni quando non limitati (s)
+ATTESA_429 = 75                      # attesa dopo un 429: finestra di recupero ~90s (s)
+MAX_TENTATIVI = 3                    # richieste per stazione prima di saltarla
+BUDGET_SEC = 20 * 60                 # tempo di polling per run (< cron di 30')
 
 
 class TosSir(Connector):
@@ -38,7 +50,7 @@ class TosSir(Connector):
     def __init__(self, session: requests.Session | None = None):
         self.session = session or requests.Session()
 
-    def harvest(self) -> Harvest:
+    def _lista_stazioni(self) -> list[dict]:
         resp = None
         for attesa in (0, 15, 30, 45, 60):  # list e' l'endpoint piu' limitato
             if attesa:
@@ -49,11 +61,36 @@ class TosSir(Connector):
             if resp.status_code != 429:
                 break
         resp.raise_for_status()
-        feats = resp.json()["features"]
+        return resp.json()["features"]
+
+    def _dettaglio(self, sid: str) -> dict | None:
+        """Ultimo snapshot della stazione, con retry morbido sul 429.
+
+        Ritorna il json del dettaglio oppure None se SIR continua a
+        limitare: la stazione salta ma la rotazione avanza comunque
+        (il libro viene aggiornato dal chiamante).
+        """
+        resp = None
+        for tentativo in range(MAX_TENTATIVI):
+            resp = self.session.get(
+                FEED_URL, params={"action": "station", "id": sid}, timeout=30
+            )
+            if resp.status_code != 429:
+                break
+            if tentativo < MAX_TENTATIVI - 1:
+                time.sleep(ATTESA_429)
+        try:
+            resp.raise_for_status()
+        except Exception:
+            return None
+        return resp.json()
+
+    def harvest(
+        self, con: sqlite3.Connection, budget_sec: float | None = None
+    ) -> Harvest:
+        feats = self._lista_stazioni()
 
         stations: list[Station] = []
-        readings: list[Reading] = []
-        errori = 0
         for feat in feats:
             sid = feat["IDStazione"]
             stations.append(
@@ -67,25 +104,32 @@ class TosSir(Connector):
                 )
             )
 
-            # una chiamata per stazione: l'elenco non porta i valori.
-            # try/except PER STAZIONE: un 429 persistente salta la stazione
-            # ma non abortisce il harvest (il salvataggio e' a fine giro)
-            time.sleep(PAUSA_SEC)
-            try:
-                det = None
-                for attesa in (0, 15, 30, 45):  # rate limiting: backoff progressivo
-                    if attesa:
-                        time.sleep(attesa)
-                    det = self.session.get(
-                        FEED_URL, params={"action": "station", "id": sid}, timeout=30
-                    )
-                    if det.status_code != 429:
-                        break
-                det.raise_for_status()
-                idro = det.json().get("idro")
-            except Exception:
+        # rotazione: prima le mai interrogate (per id, deterministico),
+        # poi la fetta piu' vecchia del libro
+        ultimo = {r[0]: r[1] for r in con.execute(
+            "SELECT station_id, last_poll FROM station_polls WHERE source=?",
+            (self.source_id,),
+        )}
+        da_interrogare = sorted(
+            (s.station_id for s in stations),
+            key=lambda sid: (ultimo.get(sid) is not None, ultimo.get(sid) or "", sid),
+        )
+
+        budget = budget_sec if budget_sec is not None else BUDGET_SEC
+        t0 = time.monotonic()
+        tentate: list[str] = []
+        readings: list[Reading] = []
+        errori = 0
+        for sid in da_interrogare:
+            if time.monotonic() - t0 >= budget:
+                break
+            time.sleep(PAUSA_BASE)
+            tentate.append(sid)
+            det = self._dettaglio(sid)
+            if det is None:
                 errori += 1
                 continue
+            idro = det.get("idro")
             if not idro or idro.get("value") in (None, "", "-"):
                 continue
             ts = datetime.strptime(idro["date"], "%d/%m/%Y %H:%M:%S").replace(
@@ -100,10 +144,15 @@ class TosSir(Connector):
                 )
             )
 
+        # ogni stazione tentata entra nel libro, con o senza lettura:
+        # altrimenti le mute (o le 429 persistenti) farebbero girare la
+        # rotazione sempre sulla stessa testa di coda
+        db.mark_polled(con, self.source_id, tentate)
+
         if errori:
             print(f"tos: {errori} stazioni saltate per errori (rate limit o rete)")
         return Harvest(
             stations=stations,
             readings=readings,
-            notes=f"{len(feats)} stazioni idrometriche SIR, {errori} errori",
+            notes=f"rotazione: {len(tentate)}/{len(feats)} stazioni interrogate",
         )

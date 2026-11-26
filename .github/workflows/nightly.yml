@@ -31,6 +31,14 @@ jobs:
             echo "nessun dato nuovo"
           else
             git commit -m "percentili $(date -u '+%Y-%m-%d') UTC"
-            git pull --rebase
-            git push
+            # il db e' binario: un conflitto di rebase non e' risolvibile a
+            # mano. Se main si e' mosso durante la run il ricalcolo si
+            # scarta e si rifa' la notte dopo (e' idempotente).
+            if git pull --rebase; then
+              git push
+            else
+              echo "::warning::main e' andato avanti durante la run: percentili scartati, si rifanno la notte prossima"
+              git rebase --abort >/dev/null 2>&1 || true
+              git reset --hard origin/main
+            fi
           fi

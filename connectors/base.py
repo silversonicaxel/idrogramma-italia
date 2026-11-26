@@ -47,8 +47,13 @@ class Connector(ABC):
     region: str = "??"
 
     @abstractmethod
-    def harvest(self) -> Harvest:
-        """Scarica e restituisce stazioni + letture recenti nello schema canonico."""
+    def harvest(self, con: Connection) -> Harvest:
+        """Scarica e restituisce stazioni + letture recenti nello schema canonico.
+
+        `con` permette di consultare/persistere stato tra le run (es. TOS:
+        quale fetta di stazioni e' stata interrogata l'ultima volta). I
+        connector che non ne hanno bisogno lo ignorano.
+        """
 
     def catch_up(self, con: Connection) -> int:
         """Backfill opzionale delle serie storiche esposte dalla fonte.

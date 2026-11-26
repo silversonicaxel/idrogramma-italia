@@ -34,6 +34,15 @@ jobs:
             echo "nessun dato nuovo"
           else
             git commit -m "dati $(date -u '+%Y-%m-%d %H:%M') UTC"
-            git pull --rebase
-            git push
+            # main puo' essersi mosso mentre la run girava: il db e' binario,
+            # un conflitto di rebase non e' risolvibile a mano. I dati di
+            # questa run si scartano (il giro dopo li ricollecta): meglio un
+            # warning che una run rossa che non dice nulla di nuovo.
+            if git pull --rebase; then
+              git push
+            else
+              echo "::warning::main e' andato avanti durante la run: dati scartati, il prossimo giro li ricollecta"
+              git rebase --abort >/dev/null 2>&1 || true
+              git reset --hard origin/main
+            fi
           fi

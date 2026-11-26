@@ -87,6 +87,25 @@ def insert_letture(
     return dopo - prima
 
 
+def mark_polled(
+    con: sqlite3.Connection, source: str, station_ids: list[str]
+) -> None:
+    """Aggiorna il libro della rotazione: quando le stazioni sono state
+    interrogate l'ultima volta. Serve alle fonti con rate limit severo
+    (es. TOS SIR), che a ogni harvest interrogano solo la fetta piu'
+    vecchia. La commit e' a carico del chiamante (come insert_letture):
+    libro e letture finiscono nello stesso salvataggio.
+    """
+    ts = now_iso()
+    con.executemany(
+        """INSERT INTO station_polls (source, station_id, last_poll)
+           VALUES (?,?,?)
+           ON CONFLICT(source, station_id) DO UPDATE SET
+             last_poll=excluded.last_poll""",
+        [(source, sid, ts) for sid in station_ids],
+    )
+
+
 def save_health(
     con: sqlite3.Connection,
     source_id: str,

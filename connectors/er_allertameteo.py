@@ -74,7 +74,7 @@ class ErAllertaMeteo(Connector):
         resp.raise_for_status()
         return resp.json()
 
-    def harvest(self) -> Harvest:
+    def harvest(self, con: sqlite3.Connection) -> Harvest:
         stations: dict[str, Station] = {}
         latest: dict[str, Reading] = {}
 

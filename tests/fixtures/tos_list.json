@@ -1,0 +1,1757 @@
+[
+  {
+    "IDStazione": "TOS03004563",
+    "Nome": "Ambra",
+    "Provincia": "AR",
+    "Comune": "Bucine",
+    "Fiume": "Ambra a ",
+    "Lat": "43.4151230160343",
+    "Lon": "11.6051063537598"
+  },
+  {
+    "IDStazione": "TOS03003118",
+    "Nome": "Ansedonia",
+    "Provincia": "GR",
+    "Comune": "Orbetello",
+    "Fiume": "---",
+    "Lat": "42.425181",
+    "Lon": "11.2739"
+  },
+  {
+    "IDStazione": "TOS01004007",
+    "Nome": "Avenza",
+    "Provincia": "MS",
+    "Comune": "Carrara",
+    "Fiume": "Carrione a ",
+    "Lat": "44.0451579699098",
+    "Lon": "10.0601259103135"
+  },
+  {
+    "IDStazione": "TOS09001000",
+    "Nome": "Baccatoio",
+    "Provincia": "LU",
+    "Comune": "Pietrasanta",
+    "Fiume": "Baccatoio a ",
+    "Lat": "43.9240231826691",
+    "Lon": "10.2269334087372"
+  },
+  {
+    "IDStazione": "TOS03004869",
+    "Nome": "Bagnolo",
+    "Provincia": "PO",
+    "Comune": "Montemurlo",
+    "Fiume": "Bagnolo a ",
+    "Lat": "43.91499",
+    "Lon": "11.05837"
+  },
+  {
+    "IDStazione": "TOS09000015",
+    "Nome": "Bagnone",
+    "Provincia": "MS",
+    "Comune": "Bagnone",
+    "Fiume": "Bagnone a ",
+    "Lat": "44.3096634492209",
+    "Lon": "9.98412478905929"
+  },
+  {
+    "IDStazione": "TOS01005161",
+    "Nome": "Belvedere",
+    "Provincia": "PI",
+    "Comune": "Ponsacco",
+    "Fiume": "Era a ",
+    "Lat": "43.6378232482604",
+    "Lon": "10.6367941179595"
+  },
+  {
+    "IDStazione": "TOS16005841",
+    "Nome": "Berrettino",
+    "Provincia": "GR",
+    "Comune": "Grosseto",
+    "Fiume": "OmbroneGR a ",
+    "Lat": "42.7486582754903",
+    "Lon": "11.1236566093598"
+  },
+  {
+    "IDStazione": "TOS01004611",
+    "Nome": "Bilancino",
+    "Provincia": "FI",
+    "Comune": "Barberino di Mugello",
+    "Fiume": "Sieve a ",
+    "Lat": "43.9749719430109",
+    "Lon": "11.2898217287028"
+  },
+  {
+    "IDStazione": "TOS01005251",
+    "Nome": "Bocca d'Arno",
+    "Provincia": "PI",
+    "Comune": "Pisa",
+    "Fiume": "Arno a ",
+    "Lat": "43.6807297973597",
+    "Lon": "10.2803492546082"
+  },
+  {
+    "IDStazione": "TOS02004369",
+    "Nome": "Bocca di Serchio",
+    "Provincia": "PI",
+    "Comune": "San Giuliano Terme",
+    "Fiume": "Serchio a ",
+    "Lat": "43.781358231987",
+    "Lon": "10.2697330713272"
+  },
+  {
+    "IDStazione": "TOS02004271",
+    "Nome": "Borgo a Mozzano",
+    "Provincia": "LU",
+    "Comune": "Borgo a Mozzano",
+    "Fiume": "Serchio a ",
+    "Lat": "43.9798766944972",
+    "Lon": "10.5515098571777"
+  },
+  {
+    "IDStazione": "TOS01004568",
+    "Nome": "Bucine",
+    "Provincia": "AR",
+    "Comune": "Bucine",
+    "Fiume": "Ambra a ",
+    "Lat": "43.4835285548397",
+    "Lon": "11.6186803161405"
+  },
+  {
+    "IDStazione": "TOS03005379",
+    "Nome": "Bulera",
+    "Provincia": "PI",
+    "Comune": "Pomarance",
+    "Fiume": "Possera a ",
+    "Lat": "43.268021",
+    "Lon": "10.912562"
+  },
+  {
+    "IDStazione": "TOS01005672",
+    "Nome": "Buonconvento",
+    "Provincia": "SI",
+    "Comune": "Buonconvento",
+    "Fiume": "OmbroneGR a ",
+    "Lat": "43.1352847170322",
+    "Lon": "11.4760820567608"
+  },
+  {
+    "IDStazione": "TOS03005487",
+    "Nome": "Cafaggio",
+    "Provincia": "LI",
+    "Comune": "Campiglia Marittima",
+    "Fiume": "Cornia a ",
+    "Lat": "43.03391",
+    "Lon": "10.64947"
+  },
+  {
+    "IDStazione": "TOS03001246",
+    "Nome": "Calamazza",
+    "Provincia": "MS",
+    "Comune": "Aulla",
+    "Fiume": "Magra a ",
+    "Lat": "44.1981282606642",
+    "Lon": "9.95078086853027"
+  },
+  {
+    "IDStazione": "TOS09001246",
+    "Nome": "Calamazza ARPAL",
+    "Provincia": "MS",
+    "Comune": "Aulla",
+    "Fiume": "Magra a ",
+    "Lat": "44.2017870743",
+    "Lon": "9.95104009391"
+  },
+  {
+    "IDStazione": "TOS02004195",
+    "Nome": "Calavorno",
+    "Provincia": "LU",
+    "Comune": "Coreglia Antelminelli",
+    "Fiume": "Serchio a ",
+    "Lat": "44.0197503467906",
+    "Lon": "10.5351032113666"
+  },
+  {
+    "IDStazione": "TOS03005097",
+    "Nome": "Calcinaia",
+    "Provincia": "PI",
+    "Comune": "Calcinaia",
+    "Fiume": "Allacciante a ",
+    "Lat": "43.6839258387538",
+    "Lon": "10.6347295490875"
+  },
+  {
+    "IDStazione": "TOS01004784",
+    "Nome": "Calenzano",
+    "Provincia": "FI",
+    "Comune": "Calenzano",
+    "Fiume": "Marina a ",
+    "Lat": "43.8608554463453",
+    "Lon": "11.154997493755"
+  },
+  {
+    "IDStazione": "TOS01005485",
+    "Nome": "Calzalunga",
+    "Provincia": "LI",
+    "Comune": "Suvereto",
+    "Fiume": "Milia a ",
+    "Lat": "43.0674010401297",
+    "Lon": "10.722643319528"
+  },
+  {
+    "IDStazione": "TOS02004059",
+    "Nome": "Camaiore",
+    "Provincia": "LU",
+    "Comune": "Camaiore",
+    "Fiume": "Camaiore a ",
+    "Lat": "43.9337301878544",
+    "Lon": "10.2810306072755"
+  },
+  {
+    "IDStazione": "TOS02004115",
+    "Nome": "Camporgiano",
+    "Provincia": "LU",
+    "Comune": "Camporgiano",
+    "Fiume": "Serchio a ",
+    "Lat": "44.1629351860751",
+    "Lon": "10.3384244441986"
+  },
+  {
+    "IDStazione": "TOS03004511",
+    "Nome": "Camucia",
+    "Provincia": "AR",
+    "Comune": "Cortona",
+    "Fiume": "Esse di Cortona a ",
+    "Lat": "43.2483383161598",
+    "Lon": "11.994369983673"
+  },
+  {
+    "IDStazione": "TOS02004011",
+    "Nome": "Canevara",
+    "Provincia": "MS",
+    "Comune": "Massa",
+    "Fiume": "Frigido a ",
+    "Lat": "44.0582926425628",
+    "Lon": "10.1681212642033"
+  },
+  {
+    "IDStazione": "TOS01005131",
+    "Nome": "Capannoli",
+    "Provincia": "PI",
+    "Comune": "Capannoli",
+    "Fiume": "Era a ",
+    "Lat": "43.5922849536088",
+    "Lon": "10.6844192154688"
+  },
+  {
+    "IDStazione": "TOS01004005",
+    "Nome": "Carrara",
+    "Provincia": "MS",
+    "Comune": "Carrara",
+    "Fiume": "Carrione a ",
+    "Lat": "44.0819919333336",
+    "Lon": "10.1027816534042"
+  },
+  {
+    "IDStazione": "TOS01005403",
+    "Nome": "Case Grisella",
+    "Provincia": "PI",
+    "Comune": "Guardistallo",
+    "Fiume": "Sterza a ",
+    "Lat": "43.3102384402992",
+    "Lon": "10.6737555513823"
+  },
+  {
+    "IDStazione": "TOS02004215",
+    "Nome": "Casotti di Cutigliano",
+    "Provincia": "PT",
+    "Comune": "Abetone Cutigliano",
+    "Fiume": "Lima a ",
+    "Lat": "44.0982033246544",
+    "Lon": "10.7516992092133"
+  },
+  {
+    "IDStazione": "TOS03004993",
+    "Nome": "Cassa Piaggioni Arno",
+    "Provincia": "PI",
+    "Comune": "San Miniato",
+    "Fiume": "Arno a ",
+    "Lat": "43.717979",
+    "Lon": "10.856073"
+  },
+  {
+    "IDStazione": "TOS03004995",
+    "Nome": "Cassa Piaggioni Invaso",
+    "Provincia": "PI",
+    "Comune": "San Miniato",
+    "Fiume": "Arno a ",
+    "Lat": "43.71586",
+    "Lon": "10.83836"
+  },
+  {
+    "IDStazione": "TOS01004971",
+    "Nome": "Castelfiorentino",
+    "Provincia": "FI",
+    "Comune": "Castelfiorentino",
+    "Fiume": "Elsa a ",
+    "Lat": "43.6044841303309",
+    "Lon": "10.9683985578388"
+  },
+  {
+    "IDStazione": "TOS03005811",
+    "Nome": "Castellina",
+    "Provincia": "GR",
+    "Comune": "Scansano",
+    "Fiume": "Trasubbie a ",
+    "Lat": "42.7939123373475",
+    "Lon": "11.2408681724738"
+  },
+  {
+    "IDStazione": "TOS01005365",
+    "Nome": "Castellina Marittima",
+    "Provincia": "PI",
+    "Comune": "Castellina Marittima",
+    "Fiume": "Fine a ",
+    "Lat": "43.4062936682094",
+    "Lon": "10.4908401187108"
+  },
+  {
+    "IDStazione": "TOS01005101",
+    "Nome": "Cateratte monte",
+    "Provincia": "PI",
+    "Comune": "Calcinaia",
+    "Fiume": "Usciana a ",
+    "Lat": "43.6819377194094",
+    "Lon": "10.6488747588089"
+  },
+  {
+    "IDStazione": "TOS03005435",
+    "Nome": "Cecina SP39",
+    "Provincia": "LI",
+    "Comune": "Cecina",
+    "Fiume": "Cecina a ",
+    "Lat": "43.3148787",
+    "Lon": "10.5146265"
+  },
+  {
+    "IDStazione": "TOS01004967",
+    "Nome": "Certaldo",
+    "Provincia": "FI",
+    "Comune": "Certaldo",
+    "Fiume": "Elsa a ",
+    "Lat": "43.5446947082982",
+    "Lon": "11.0347686363972"
+  },
+  {
+    "IDStazione": "TOS02004255",
+    "Nome": "Chifenti",
+    "Provincia": "LU",
+    "Comune": "Borgo a Mozzano",
+    "Fiume": "Lima a ",
+    "Lat": "44.001998602535885",
+    "Lon": "10.557513810656843"
+  },
+  {
+    "IDStazione": "TOS03004505",
+    "Nome": "Chiusi",
+    "Provincia": "SI",
+    "Comune": "Chiusi",
+    "Fiume": "Montelungo a ",
+    "Lat": "43.0056",
+    "Lon": "11.95571"
+  },
+  {
+    "IDStazione": "TOS03004002",
+    "Nome": "Colonnata Valle",
+    "Provincia": "MS",
+    "Comune": "Carrara",
+    "Fiume": "Carrione (ramo Colonnata) a ",
+    "Lat": "44.082246",
+    "Lon": "10.105318"
+  },
+  {
+    "IDStazione": "TOS01005573",
+    "Nome": "Cura Nuova",
+    "Provincia": "GR",
+    "Comune": "Massa Marittima",
+    "Fiume": "Pecora a ",
+    "Lat": "42.9693009480661",
+    "Lon": "10.8064332293974"
+  },
+  {
+    "IDStazione": "TOS01004625",
+    "Nome": "Dicomano",
+    "Provincia": "FI",
+    "Comune": "Dicomano",
+    "Fiume": "Sieve a ",
+    "Lat": "43.8860880182418",
+    "Lon": "11.5254121661864"
+  },
+  {
+    "IDStazione": "TOS03003116",
+    "Nome": "Diga",
+    "Provincia": "GR",
+    "Comune": "Orbetello",
+    "Fiume": "---",
+    "Lat": "42.436472001167",
+    "Lon": "11.2067430067117"
+  },
+  {
+    "IDStazione": "TOS01004941",
+    "Nome": "Empoli",
+    "Provincia": "FI",
+    "Comune": "Empoli",
+    "Fiume": "Arno a ",
+    "Lat": "43.7240333904642",
+    "Lon": "10.9462226281349"
+  },
+  {
+    "IDStazione": "TOS03004935",
+    "Nome": "Empoli-Pontorme",
+    "Provincia": "FI",
+    "Comune": "Empoli",
+    "Fiume": "Orme a ",
+    "Lat": "43.7211931707157",
+    "Lon": "10.9602976905822"
+  },
+  {
+    "IDStazione": "TOS03003111",
+    "Nome": "Fibia",
+    "Provincia": "GR",
+    "Comune": "Orbetello",
+    "Fiume": "---",
+    "Lat": "42.480874",
+    "Lon": "11.198044"
+  },
+  {
+    "IDStazione": "TOS01004679",
+    "Nome": "Firenze Uffizi",
+    "Provincia": "FI",
+    "Comune": "Firenze",
+    "Fiume": "Arno a ",
+    "Lat": "43.76763838084389",
+    "Lon": "11.254924535751345"
+  },
+  {
+    "IDStazione": "TOS15004682",
+    "Nome": "Firenze Uffizi 2",
+    "Provincia": "FI",
+    "Comune": "Firenze",
+    "Fiume": "Arno a ",
+    "Lat": "43.76763063300319",
+    "Lon": "11.254924535751345"
+  },
+  {
+    "IDStazione": "TOS01004683",
+    "Nome": "Firenze Uffizi 3",
+    "Provincia": "FI",
+    "Comune": "Firenze",
+    "Fiume": "Arno a ",
+    "Lat": "43.767634506923656",
+    "Lon": "11.254919171333311"
+  },
+  {
+    "IDStazione": "TOS03004373",
+    "Nome": "Firenzuola Coniale",
+    "Provincia": "FI",
+    "Comune": "Firenzuola",
+    "Fiume": "Santerno a ",
+    "Lat": "44.152128",
+    "Lon": "11.45427"
+  },
+  {
+    "IDStazione": "TOS03004515",
+    "Nome": "Foiano",
+    "Provincia": "AR",
+    "Comune": "Foiano della Chiana",
+    "Fiume": "Esse a ",
+    "Lat": "43.2358216507447",
+    "Lon": "11.7916754484177"
+  },
+  {
+    "IDStazione": "TOS03004517",
+    "Nome": "Foiano SP28",
+    "Provincia": "AR",
+    "Comune": "Foiano della Chiana",
+    "Fiume": "Allacciante di Sx a ",
+    "Lat": "43.23727",
+    "Lon": "11.83035"
+  },
+  {
+    "IDStazione": "TOS01005135",
+    "Nome": "Forcoli",
+    "Provincia": "PI",
+    "Comune": "Palaia",
+    "Fiume": "Roglio a ",
+    "Lat": "43.6025720931946",
+    "Lon": "10.6977117061279"
+  },
+  {
+    "IDStazione": "TOS01004641",
+    "Nome": "Fornacina",
+    "Provincia": "FI",
+    "Comune": "Rufina",
+    "Fiume": "Sieve a ",
+    "Lat": "43.8007867910526",
+    "Lon": "11.4661569202654"
+  },
+  {
+    "IDStazione": "TOS01004642",
+    "Nome": "Fornacina 2 ul",
+    "Provincia": "FI",
+    "Comune": "Rufina",
+    "Fiume": "Sieve a ",
+    "Lat": "43.8012359149854",
+    "Lon": "11.4676053131335"
+  },
+  {
+    "IDStazione": "TOS01005005",
+    "Nome": "Fornacino",
+    "Provincia": "PI",
+    "Comune": "San Miniato",
+    "Fiume": "Egola a ",
+    "Lat": "43.631551480279",
+    "Lon": "10.8498456471217"
+  },
+  {
+    "IDStazione": "TOS02004055",
+    "Nome": "Forte dei Marmi",
+    "Provincia": "LU",
+    "Comune": "Forte dei Marmi",
+    "Fiume": "Mare a ",
+    "Lat": "43.955711430978",
+    "Lon": "10.1635793505294"
+  },
+  {
+    "IDStazione": "TOS01005001",
+    "Nome": "Fucecchio valle",
+    "Provincia": "FI",
+    "Comune": "Fucecchio",
+    "Fiume": "Arno a ",
+    "Lat": "43.7197417864513",
+    "Lon": "10.8123581952677"
+  },
+  {
+    "IDStazione": "TOS01004779",
+    "Nome": "Gamberame",
+    "Provincia": "PO",
+    "Comune": "Vaiano",
+    "Fiume": "Bisenzio a ",
+    "Lat": "43.9229061076913",
+    "Lon": "11.1270249937498"
+  },
+  {
+    "IDStazione": "TOS01005262",
+    "Nome": "Gello",
+    "Provincia": "PI",
+    "Comune": "Pontedera",
+    "Fiume": "Scolmatore a ",
+    "Lat": "43.6516183971652",
+    "Lon": "10.5879664421081"
+  },
+  {
+    "IDStazione": "TOS03006000",
+    "Nome": "Giglio Porto",
+    "Provincia": "GR",
+    "Comune": "Isola del Giglio",
+    "Fiume": "  a ",
+    "Lat": "42.3614573894695",
+    "Lon": "10.9210646152497"
+  },
+  {
+    "IDStazione": "TOS06006028",
+    "Nome": "Gorgabuia",
+    "Provincia": "AR",
+    "Comune": "Anghiari",
+    "Fiume": "Tevere a ",
+    "Lat": "43.5786965878",
+    "Lon": "12.0570488789"
+  },
+  {
+    "IDStazione": "TOS19000704",
+    "Nome": "Grassina",
+    "Provincia": "FI",
+    "Comune": "Bagno a Ripoli",
+    "Fiume": "Ema a ",
+    "Lat": "43.7241670264214",
+    "Lon": "11.2942090470875"
+  },
+  {
+    "IDStazione": "TOS01004705",
+    "Nome": "Greve",
+    "Provincia": "FI",
+    "Comune": "Greve in Chianti",
+    "Fiume": "Greve a ",
+    "Lat": "43.5830491563275",
+    "Lon": "11.3181649633615"
+  },
+  {
+    "IDStazione": "TOS15004335",
+    "Nome": "Guappero cassa mezzo",
+    "Provincia": "LU",
+    "Comune": "Lucca",
+    "Fiume": "Guappero a ",
+    "Lat": "43.8114096708237",
+    "Lon": "10.4916579787639"
+  },
+  {
+    "IDStazione": "TOS15004336",
+    "Nome": "Guappero cassa monte",
+    "Provincia": "LU",
+    "Comune": "Lucca",
+    "Fiume": "Guappero a ",
+    "Lat": "43.806665157",
+    "Lon": "10.4922224398"
+  },
+  {
+    "IDStazione": "TOS15004337",
+    "Nome": "Guappero cassa valle 1",
+    "Provincia": "LU",
+    "Comune": "Lucca",
+    "Fiume": "Guappero a ",
+    "Lat": "43.815999950474016",
+    "Lon": "10.49073223141451"
+  },
+  {
+    "IDStazione": "TOS15004338",
+    "Nome": "Guappero cassa valle 2",
+    "Provincia": "LU",
+    "Comune": "Lucca",
+    "Fiume": "Guappero a ",
+    "Lat": "43.81599220890033",
+    "Lon": "10.490726866996484"
+  },
+  {
+    "IDStazione": "TOS01004591",
+    "Nome": "Incisa Valle",
+    "Provincia": "FI",
+    "Comune": "Figline e Incisa Valdarno",
+    "Fiume": "Arno a ",
+    "Lat": "43.6898494762687",
+    "Lon": "11.4561913192593"
+  },
+  {
+    "IDStazione": "TOS01005822",
+    "Nome": "Istia",
+    "Provincia": "GR",
+    "Comune": "Grosseto",
+    "Fiume": "OmbroneGR a ",
+    "Lat": "42.7778144179566",
+    "Lon": "11.1879149701076"
+  },
+  {
+    "IDStazione": "TOS01005572",
+    "Nome": "La Cura SP152",
+    "Provincia": "GR",
+    "Comune": "Follonica",
+    "Fiume": "Pecora a ",
+    "Lat": "42.939615589164",
+    "Lon": "10.8012823980359"
+  },
+  {
+    "IDStazione": "TOS01004557",
+    "Nome": "Laterina",
+    "Provincia": "AR",
+    "Comune": "Laterina Pergine Valdarno",
+    "Fiume": "Oreno a ",
+    "Lat": "43.510398",
+    "Lon": "11.709367"
+  },
+  {
+    "IDStazione": "TOS03005611",
+    "Nome": "Lepri",
+    "Provincia": "GR",
+    "Comune": "Gavorrano",
+    "Fiume": "Bruna a ",
+    "Lat": "42.9032170078311",
+    "Lon": "11.0374188423157"
+  },
+  {
+    "IDStazione": "TOS09000021",
+    "Nome": "Licciana Nardi",
+    "Provincia": "MS",
+    "Comune": "Licciana Nardi",
+    "Fiume": "Torrente Taverone a ",
+    "Lat": "44.24239",
+    "Lon": "10.00331"
+  },
+  {
+    "IDStazione": "TOS01005981",
+    "Nome": "Livorno Mareografo",
+    "Provincia": "LI",
+    "Comune": "Livorno",
+    "Fiume": "Mare a ",
+    "Lat": "43.5462560435205",
+    "Lon": "10.2996316552162"
+  },
+  {
+    "IDStazione": "TOS01005601",
+    "Nome": "Macchiascandona",
+    "Provincia": "GR",
+    "Comune": "Castiglione della Pescaia",
+    "Fiume": "Bruna a ",
+    "Lat": "42.8046298398561",
+    "Lon": "11.0029300791872"
+  },
+  {
+    "IDStazione": "TOS30250000",
+    "Nome": "Marradi",
+    "Provincia": "FI",
+    "Comune": "Marradi",
+    "Fiume": "Lamone a ",
+    "Lat": "44.0742833144918",
+    "Lon": "11.6092739798606"
+  },
+  {
+    "IDStazione": "TOS03005895",
+    "Nome": "Marsiliana",
+    "Provincia": "GR",
+    "Comune": "Manciano",
+    "Fiume": "Albegna a ",
+    "Lat": "42.5441020026598",
+    "Lon": "11.3364263535481"
+  },
+  {
+    "IDStazione": "TOS01005372",
+    "Nome": "Masso degli Specchi",
+    "Provincia": "PI",
+    "Comune": "Castelnuovo di Val di Cecina",
+    "Fiume": "Cecina a ",
+    "Lat": "43.3019346852426",
+    "Lon": "10.95284084585"
+  },
+  {
+    "IDStazione": "TOS01005115",
+    "Nome": "Molino d'Era",
+    "Provincia": "PI",
+    "Comune": "Volterra",
+    "Fiume": "Era a ",
+    "Lat": "43.4556345871119",
+    "Lon": "10.8301267598961"
+  },
+  {
+    "IDStazione": "TOS01005465",
+    "Nome": "Molino del Balzone",
+    "Provincia": "PI",
+    "Comune": "Monteverdi Marittimo",
+    "Fiume": "Massera a ",
+    "Lat": "43.1269814926",
+    "Lon": "10.7188758412"
+  },
+  {
+    "IDStazione": "TOS01005761",
+    "Nome": "Monte Amiata Scalo",
+    "Provincia": "SI",
+    "Comune": "Montalcino",
+    "Fiume": "Orcia a ",
+    "Lat": "42.9757715208",
+    "Lon": "11.5469231896"
+  },
+  {
+    "IDStazione": "TOS02004291",
+    "Nome": "Monte S. Quirico",
+    "Provincia": "LU",
+    "Comune": "Lucca",
+    "Fiume": "Serchio a ",
+    "Lat": "43.8572545030324",
+    "Lon": "10.5068632457301"
+  },
+  {
+    "IDStazione": "TOS06006078",
+    "Nome": "Montedoglio",
+    "Provincia": "AR",
+    "Comune": "Anghiari ",
+    "Fiume": "Invaso Diga a ",
+    "Lat": "43.591389",
+    "Lon": "12.05333"
+  },
+  {
+    "IDStazione": "TOS01005395",
+    "Nome": "Montegemoli",
+    "Provincia": "PI",
+    "Comune": "Montecatini Val di Cecina",
+    "Fiume": "Cecina a ",
+    "Lat": "43.3546725582853",
+    "Lon": "10.785283494584"
+  },
+  {
+    "IDStazione": "TOS01004901",
+    "Nome": "Montelupo",
+    "Provincia": "FI",
+    "Comune": "Lastra a Signa",
+    "Fiume": "Arno a ",
+    "Lat": "43.7598729132139",
+    "Lon": "11.049250603246"
+  },
+  {
+    "IDStazione": "TOS03005711",
+    "Nome": "Montepescini",
+    "Provincia": "SI",
+    "Comune": "Murlo",
+    "Fiume": "Merse a ",
+    "Lat": "43.0971747604889",
+    "Lon": "11.3269208769923"
+  },
+  {
+    "IDStazione": "TOS03004512",
+    "Nome": "Montepulciano",
+    "Provincia": "SI",
+    "Comune": "Montepulciano",
+    "Fiume": "Salarco a ",
+    "Lat": "43.13799",
+    "Lon": "11.8238"
+  },
+  {
+    "IDStazione": "TOS01004915",
+    "Nome": "Montespertoli",
+    "Provincia": "FI",
+    "Comune": "Montespertoli",
+    "Fiume": "Virginio a ",
+    "Lat": "43.6500029452316",
+    "Lon": "11.0923585123197"
+  },
+  {
+    "IDStazione": "TOS01004571",
+    "Nome": "Montevarchi",
+    "Provincia": "AR",
+    "Comune": "Montevarchi",
+    "Fiume": "Arno a ",
+    "Lat": "43.5412115000281",
+    "Lon": "11.5662079934808"
+  },
+  {
+    "IDStazione": "TOS01005801",
+    "Nome": "Montieri",
+    "Provincia": "GR",
+    "Comune": "Montieri",
+    "Fiume": "Merse a ",
+    "Lat": "43.1211923277438",
+    "Lon": "11.0578693211173"
+  },
+  {
+    "IDStazione": "TOS02004286",
+    "Nome": "Mutigliano",
+    "Provincia": "LU",
+    "Comune": "Lucca",
+    "Fiume": "Freddana a ",
+    "Lat": "43.8817634490254",
+    "Lon": "10.4841864109039"
+  },
+  {
+    "IDStazione": "TOS03003117",
+    "Nome": "Nassa",
+    "Provincia": "GR",
+    "Comune": "Orbetello",
+    "Fiume": "---",
+    "Lat": "42.432054",
+    "Lon": "11.167317"
+  },
+  {
+    "IDStazione": "TOS01004659",
+    "Nome": "Nave di Rosano",
+    "Provincia": "FI",
+    "Comune": "Rignano sull&acute;Arno",
+    "Fiume": "Arno a ",
+    "Lat": "43.771197477581",
+    "Lon": "11.4228155853198"
+  },
+  {
+    "IDStazione": "TOS01004661",
+    "Nome": "Nave di Rosano valle",
+    "Provincia": "FI",
+    "Comune": "Bagno a Ripoli",
+    "Fiume": "Arno a ",
+    "Lat": "43.774302506049",
+    "Lon": "11.41395670029"
+  },
+  {
+    "IDStazione": "TOS03004001",
+    "Nome": "Pesa Miseglia",
+    "Provincia": "MS",
+    "Comune": "Carrara",
+    "Fiume": "Carrione (ramo Colonnata) a ",
+    "Lat": "44.0815563188213",
+    "Lon": "10.1136264801025"
+  },
+  {
+    "IDStazione": "TOS03005725",
+    "Nome": "Petriolo",
+    "Provincia": "SI",
+    "Comune": "Monticiano",
+    "Fiume": "Farma a ",
+    "Lat": "43.07928053093",
+    "Lon": "11.2997503154284"
+  },
+  {
+    "IDStazione": "TOS02004284",
+    "Nome": "Piaggione",
+    "Provincia": "LU",
+    "Comune": "Lucca",
+    "Fiume": "Serchio a ",
+    "Lat": "43.9293529009473",
+    "Lon": "10.5142754316329"
+  },
+  {
+    "IDStazione": "TOS03005651",
+    "Nome": "Pianella",
+    "Provincia": "SI",
+    "Comune": "Castelnuovo Berardenga",
+    "Fiume": "Arbia a ",
+    "Lat": "43.35657",
+    "Lon": "11.4162"
+  },
+  {
+    "IDStazione": "TOS09000001",
+    "Nome": "Piccatello",
+    "Provincia": "MS",
+    "Comune": "Pontremoli",
+    "Fiume": "Magra a ",
+    "Lat": "44.3841462603",
+    "Lon": "9.88338364991"
+  },
+  {
+    "IDStazione": "TOS19000702",
+    "Nome": "Pieve S. Stefano",
+    "Provincia": "AR",
+    "Comune": "Pieve Santo Stefano",
+    "Fiume": "Tevere a ",
+    "Lat": "43.6690285798809",
+    "Lon": "12.0427980634906"
+  },
+  {
+    "IDStazione": "TOS01005231",
+    "Nome": "Pisa a Sostegno",
+    "Provincia": "PI",
+    "Comune": "Pisa",
+    "Fiume": "Arno a ",
+    "Lat": "43.7126955515168",
+    "Lon": "10.3909839304349"
+  },
+  {
+    "IDStazione": "TOS07000046",
+    "Nome": "Pitigliano",
+    "Provincia": "GR",
+    "Comune": "Pitigliano",
+    "Fiume": "Fiora a ",
+    "Lat": "42.5934915229231",
+    "Lon": "11.5996494349485"
+  },
+  {
+    "IDStazione": "TOS03005655",
+    "Nome": "Podere Nuovo",
+    "Provincia": "SI",
+    "Comune": "Monteroni d&acute;Arbia",
+    "Fiume": "Arbia a ",
+    "Lat": "43.2007894898035",
+    "Lon": "11.4526892892186"
+  },
+  {
+    "IDStazione": "TOS03005865",
+    "Nome": "Podere Peretti",
+    "Provincia": "GR",
+    "Comune": "Orbetello",
+    "Fiume": "Osa a ",
+    "Lat": "42.5678476130238",
+    "Lon": "11.2336002116055"
+  },
+  {
+    "IDStazione": "TOS01004965",
+    "Nome": "Poggibonsi",
+    "Provincia": "SI",
+    "Comune": "Poggibonsi",
+    "Fiume": "Elsa a ",
+    "Lat": "43.4714639748017",
+    "Lon": "11.1287599321364"
+  },
+  {
+    "IDStazione": "TOS01004875",
+    "Nome": "Poggio a Caiano",
+    "Provincia": "PO",
+    "Comune": "Poggio a Caiano",
+    "Fiume": "Ombrone PT a ",
+    "Lat": "43.8145907454887",
+    "Lon": "11.0614442878662"
+  },
+  {
+    "IDStazione": "TOS01005151",
+    "Nome": "Ponsacco",
+    "Provincia": "PI",
+    "Comune": "Ponsacco",
+    "Fiume": "Cascina a ",
+    "Lat": "43.6198249873421",
+    "Lon": "10.6339877843492"
+  },
+  {
+    "IDStazione": "TOS01004981",
+    "Nome": "Ponte a Elsa",
+    "Provincia": "PI",
+    "Comune": "San Miniato",
+    "Fiume": "Elsa a ",
+    "Lat": "43.6893740862066",
+    "Lon": "10.896315153156"
+  },
+  {
+    "IDStazione": "TOS03004729",
+    "Nome": "Ponte a Niccheri",
+    "Provincia": "FI",
+    "Comune": "Bagno a Ripoli",
+    "Fiume": "Ema a ",
+    "Lat": "43.7346",
+    "Lon": "11.29556"
+  },
+  {
+    "IDStazione": "TOS01004811",
+    "Nome": "Ponte a Signa",
+    "Provincia": "FI",
+    "Comune": "Signa",
+    "Fiume": "Arno a ",
+    "Lat": "43.7730536256216",
+    "Lon": "11.0929458599137"
+  },
+  {
+    "IDStazione": "TOS03004871",
+    "Nome": "Ponte alla Ceppa",
+    "Provincia": "PT",
+    "Comune": "Quarrata",
+    "Fiume": "Stella a ",
+    "Lat": "43.862106",
+    "Lon": "10.98735"
+  },
+  {
+    "IDStazione": "TOS01004702",
+    "Nome": "Ponte alle Mosse",
+    "Provincia": "FI",
+    "Comune": "Firenze",
+    "Fiume": "Mugnone a ",
+    "Lat": "43.7868597972728",
+    "Lon": "11.2267178089547"
+  },
+  {
+    "IDStazione": "TOS03004863",
+    "Nome": "Ponte alle Vanne ",
+    "Provincia": "PO",
+    "Comune": "Prato",
+    "Fiume": "Ombrone PT a ",
+    "Lat": "43.8682048564113",
+    "Lon": "11.015568364418"
+  },
+  {
+    "IDStazione": "TOS15004865",
+    "Nome": "Ponte alle Vanne Cassa",
+    "Provincia": "PO",
+    "Comune": "Prato",
+    "Fiume": "Ombrone PT a ",
+    "Lat": "43.86872894211157",
+    "Lon": "11.016032314325649"
+  },
+  {
+    "IDStazione": "TOS03004851",
+    "Nome": "Ponte dei Gelli",
+    "Provincia": "PT",
+    "Comune": "Agliana",
+    "Fiume": "Brana a ",
+    "Lat": "43.886056",
+    "Lon": "11.001034"
+  },
+  {
+    "IDStazione": "TOS03005641",
+    "Nome": "Ponte del Garbo",
+    "Provincia": "SI",
+    "Comune": "Asciano ",
+    "Fiume": "OmbroneGR a ",
+    "Lat": "43.240033",
+    "Lon": "11.553432"
+  },
+  {
+    "IDStazione": "TOS03004005",
+    "Nome": "Ponte della Bugia",
+    "Provincia": "MS",
+    "Comune": "Carrara",
+    "Fiume": "Carrione a ",
+    "Lat": "44.080847",
+    "Lon": "10.101351"
+  },
+  {
+    "IDStazione": "TOS02004165",
+    "Nome": "Ponte di Campia",
+    "Provincia": "LU",
+    "Comune": "Barga",
+    "Fiume": "Serchio a ",
+    "Lat": "44.0900549407028",
+    "Lon": "10.4528243960756"
+  },
+  {
+    "IDStazione": "TOS03004519",
+    "Nome": "Ponte di Cesa",
+    "Provincia": "AR",
+    "Comune": "Marciano della Chiana",
+    "Fiume": "Canale della Chiana a ",
+    "Lat": "43.32028",
+    "Lon": "11.83608"
+  },
+  {
+    "IDStazione": "TOS02004231",
+    "Nome": "Ponte di Lucchio",
+    "Provincia": "LU",
+    "Comune": "Bagni di Lucca",
+    "Fiume": "Lima a ",
+    "Lat": "44.0435891694687",
+    "Lon": "10.719796449758"
+  },
+  {
+    "IDStazione": "TOS03005881",
+    "Nome": "Ponte di Montemerano",
+    "Provincia": "GR",
+    "Comune": "Scansano",
+    "Fiume": "Albegna a ",
+    "Lat": "42.6380776089535",
+    "Lon": "11.456518312576"
+  },
+  {
+    "IDStazione": "TOS01005401",
+    "Nome": "Ponte di Monterufoli",
+    "Provincia": "PI",
+    "Comune": "Guardistallo",
+    "Fiume": "Cecina a ",
+    "Lat": "43.3233356908324",
+    "Lon": "10.6698220968247"
+  },
+  {
+    "IDStazione": "TOS01004731",
+    "Nome": "Ponte di Scandicci",
+    "Provincia": "FI",
+    "Comune": "Scandicci",
+    "Fiume": "Greve a ",
+    "Lat": "43.7548104561699",
+    "Lon": "11.1937111616135"
+  },
+  {
+    "IDStazione": "TOS01004521",
+    "Nome": "Ponte Ferrovia FI-Roma",
+    "Provincia": "AR",
+    "Comune": "Arezzo",
+    "Fiume": "Canale della Chiana a ",
+    "Lat": "43.4668594592444",
+    "Lon": "11.824400229412"
+  },
+  {
+    "IDStazione": "TOS02004305",
+    "Nome": "Ponte Guido",
+    "Provincia": "LU",
+    "Comune": "Lucca",
+    "Fiume": "Contesora a ",
+    "Lat": "43.8650447864317",
+    "Lon": "10.4331713931578"
+  },
+  {
+    "IDStazione": "TOS11000705",
+    "Nome": "Ponte Magra",
+    "Provincia": "MS",
+    "Comune": "Villafranca in Lunigiana",
+    "Fiume": "Magra a ",
+    "Lat": "44.2931897386733",
+    "Lon": "9.94226942934626"
+  },
+  {
+    "IDStazione": "TOS03005707",
+    "Nome": "Ponte Orgia",
+    "Provincia": "SI",
+    "Comune": "Sovicille",
+    "Fiume": "Merse a ",
+    "Lat": "43.2146453955979",
+    "Lon": "11.2581115961075"
+  },
+  {
+    "IDStazione": "TOS01005471",
+    "Nome": "Ponte per Montioni",
+    "Provincia": "LI",
+    "Comune": "Suvereto",
+    "Fiume": "Cornia a ",
+    "Lat": "43.0727346219173",
+    "Lon": "10.7123727786265"
+  },
+  {
+    "IDStazione": "TOS01005472",
+    "Nome": "Ponte per Montioni 2",
+    "Provincia": "LI",
+    "Comune": "Suvereto",
+    "Fiume": "Cornia a ",
+    "Lat": "43.0727346219173",
+    "Lon": "10.7123727786265"
+  },
+  {
+    "IDStazione": "TOS01004561",
+    "Nome": "Ponte Romito",
+    "Provincia": "AR",
+    "Comune": "Laterina Pergine Valdarno",
+    "Fiume": "Arno a ",
+    "Lat": "43.502515",
+    "Lon": "11.675731"
+  },
+  {
+    "IDStazione": "TOS03004509",
+    "Nome": "Ponte SP Lauretana",
+    "Provincia": "AR",
+    "Comune": "Cortona",
+    "Fiume": "Mucchia a ",
+    "Lat": "43.2371",
+    "Lon": "11.96079"
+  },
+  {
+    "IDStazione": "TOS01005386",
+    "Nome": "Ponte SR439",
+    "Provincia": "PI",
+    "Comune": "Pomarance",
+    "Fiume": "Cecina a ",
+    "Lat": "43.3341721848683",
+    "Lon": "10.8580648899078"
+  },
+  {
+    "IDStazione": "TOS03005335",
+    "Nome": "Ponte SS555",
+    "Provincia": "LI",
+    "Comune": "Collesalvetti",
+    "Fiume": "Tora a ",
+    "Lat": "43.6004277588278",
+    "Lon": "10.4442912340164"
+  },
+  {
+    "IDStazione": "TOS02004045",
+    "Nome": "Ponte Tavole",
+    "Provincia": "LU",
+    "Comune": "Seravezza",
+    "Fiume": "Versilia a ",
+    "Lat": "43.9725728453911",
+    "Lon": "10.1849162578583"
+  },
+  {
+    "IDStazione": "TOS11000706",
+    "Nome": "Ponte Teglia",
+    "Provincia": "MS",
+    "Comune": "Pontremoli",
+    "Fiume": "Teglia a ",
+    "Lat": "44.3367708081484",
+    "Lon": "9.8990916092371"
+  },
+  {
+    "IDStazione": "TOS03005831",
+    "Nome": "Ponte Tura Aurelia",
+    "Provincia": "GR",
+    "Comune": "Grosseto",
+    "Fiume": "OmbroneGR a ",
+    "Lat": "42.7624679108235",
+    "Lon": "11.1413990729852"
+  },
+  {
+    "IDStazione": "TOS03005141",
+    "Nome": "Ponte via Chiavaccini",
+    "Provincia": "PI",
+    "Comune": "Ponsacco",
+    "Fiume": "Era a ",
+    "Lat": "43.619016",
+    "Lon": "10.64383"
+  },
+  {
+    "IDStazione": "TOS01005181",
+    "Nome": "Pontedera",
+    "Provincia": "PI",
+    "Comune": "Pontedera",
+    "Fiume": "Arno a ",
+    "Lat": "43.6653337908212",
+    "Lon": "10.6312412023544"
+  },
+  {
+    "IDStazione": "TOS01004839",
+    "Nome": "Pontelungo valle",
+    "Provincia": "PT",
+    "Comune": "Pistoia",
+    "Fiume": "Ombrone PT a ",
+    "Lat": "43.9198061570395",
+    "Lon": "10.8959250239647"
+  },
+  {
+    "IDStazione": "TOS02004315",
+    "Nome": "Pontetetto",
+    "Provincia": "LU",
+    "Comune": "Lucca",
+    "Fiume": "Ozzeri a ",
+    "Lat": "43.829653381293",
+    "Lon": "10.4697645000399"
+  },
+  {
+    "IDStazione": "TOS03005351",
+    "Nome": "Porticciolo del Chioma",
+    "Provincia": "LI",
+    "Comune": "Livorno",
+    "Fiume": "---",
+    "Lat": "43.449534",
+    "Lon": "10.38039"
+  },
+  {
+    "IDStazione": "TOS01005441",
+    "Nome": "Portoferraio",
+    "Provincia": "LI",
+    "Comune": "Portoferraio",
+    "Fiume": "Mare a ",
+    "Lat": "42.8121505506636",
+    "Lon": "10.3301741333562"
+  },
+  {
+    "IDStazione": "TOS30150800",
+    "Nome": "Pracchia",
+    "Provincia": "PT",
+    "Comune": "Pistoia",
+    "Fiume": "Reno a ",
+    "Lat": "44.055489032317",
+    "Lon": "10.9067132646998"
+  },
+  {
+    "IDStazione": "TOS01004782",
+    "Nome": "Prato",
+    "Provincia": "PO",
+    "Comune": "Prato",
+    "Fiume": "Bisenzio a ",
+    "Lat": "43.8794427106622",
+    "Lon": "11.1049844957344"
+  },
+  {
+    "IDStazione": "TOS03005657",
+    "Nome": "Radi",
+    "Provincia": "SI",
+    "Comune": "Monteroni d&acute;Arbia",
+    "Fiume": "Sorra a ",
+    "Lat": "43.215033",
+    "Lon": "11.386919"
+  },
+  {
+    "IDStazione": "TOS03004009",
+    "Nome": "Ricortola",
+    "Provincia": "MS",
+    "Comune": "Massa",
+    "Fiume": "Ricortola a ",
+    "Lat": "44.0319872893023",
+    "Lon": "10.0972044511905"
+  },
+  {
+    "IDStazione": "TOS02004311",
+    "Nome": "Ripafratta",
+    "Provincia": "PI",
+    "Comune": "San Giuliano Terme",
+    "Fiume": "Serchio a ",
+    "Lat": "43.8188590462346",
+    "Lon": "10.41425724234608"
+  },
+  {
+    "IDStazione": "TOS02004317",
+    "Nome": "Ripafratta 2",
+    "Provincia": "PI",
+    "Comune": "San Giuliano Terme",
+    "Fiume": "Ozzeri a ",
+    "Lat": "43.8187600088826",
+    "Lon": "10.414255864649462"
+  },
+  {
+    "IDStazione": "TOS01005785",
+    "Nome": "Roccastrada",
+    "Provincia": "GR",
+    "Comune": "Civitella Paganico",
+    "Fiume": "Gretano a ",
+    "Lat": "43.001428184205",
+    "Lon": "11.2226623421444"
+  },
+  {
+    "IDStazione": "TOS02004017",
+    "Nome": "Ruosina",
+    "Provincia": "LU",
+    "Comune": "Stazzema",
+    "Fiume": "Vezza a ",
+    "Lat": "43.9991086959031",
+    "Lon": "10.2667987346649"
+  },
+  {
+    "IDStazione": "TOS03005781",
+    "Nome": "S. Angelo Cinigiano",
+    "Provincia": "SI",
+    "Comune": "Montalcino",
+    "Fiume": "Orcia a ",
+    "Lat": "42.9609651187",
+    "Lon": "11.4265186951"
+  },
+  {
+    "IDStazione": "TOS01005377",
+    "Nome": "S. Dalmazio",
+    "Provincia": "PI",
+    "Comune": "Pomarance",
+    "Fiume": "Pavone a ",
+    "Lat": "43.253492802221",
+    "Lon": "10.9435685033431"
+  },
+  {
+    "IDStazione": "TOS01005191",
+    "Nome": "S. Giovanni alla Vena valle",
+    "Provincia": "PI",
+    "Comune": "Vicopisano",
+    "Fiume": "Arno a ",
+    "Lat": "43.6845859404321",
+    "Lon": "10.5853378772736"
+  },
+  {
+    "IDStazione": "TOS03005193",
+    "Nome": "S. Giovanni alla Vena valle_r",
+    "Provincia": "PI",
+    "Comune": "Vicopisano",
+    "Fiume": "Arno a ",
+    "Lat": "43.683",
+    "Lon": "10.58533787728"
+  },
+  {
+    "IDStazione": "TOS09001083",
+    "Nome": "S. Giustina",
+    "Provincia": "MS",
+    "Comune": "Pontremoli",
+    "Fiume": "Magra a ",
+    "Lat": "44.3617025874897",
+    "Lon": "9.89669144153595"
+  },
+  {
+    "IDStazione": "TOS01004791",
+    "Nome": "S. Piero a Ponti",
+    "Provincia": "FI",
+    "Comune": "Signa",
+    "Fiume": "Bisenzio a ",
+    "Lat": "43.8036841542437",
+    "Lon": "11.1305316561269"
+  },
+  {
+    "IDStazione": "TOS01004623",
+    "Nome": "S. Piero a Sieve-Carza",
+    "Provincia": "FI",
+    "Comune": "Scarperia e San Piero ",
+    "Fiume": "Carza a ",
+    "Lat": "43.9590577674834",
+    "Lon": "11.3223473976022"
+  },
+  {
+    "IDStazione": "TOS01004621",
+    "Nome": "S. Piero a Sieve-Sieve",
+    "Provincia": "FI",
+    "Comune": "Scarperia e San Piero",
+    "Fiume": "Sieve a ",
+    "Lat": "43.9651054700954",
+    "Lon": "11.3280126726991"
+  },
+  {
+    "IDStazione": "TOS03005995",
+    "Nome": "S. S. 1 Aurelia",
+    "Provincia": "GR",
+    "Comune": "Capalbio",
+    "Fiume": "Chiarone a ",
+    "Lat": "42.412524",
+    "Lon": "11.475675"
+  },
+  {
+    "IDStazione": "TOS03004911",
+    "Nome": "Sambuca",
+    "Provincia": "FI",
+    "Comune": "Barberino Tavarnelle",
+    "Fiume": "Pesa a ",
+    "Lat": "43.571",
+    "Lon": "11.215"
+  },
+  {
+    "IDStazione": "TOS03005077",
+    "Nome": "San Salvatore",
+    "Provincia": "LU",
+    "Comune": "Montecarlo",
+    "Fiume": "Pescia di Collodi a ",
+    "Lat": "43.85148",
+    "Lon": "10.68845"
+  },
+  {
+    "IDStazione": "TOS03006123",
+    "Nome": "Sansepolcro",
+    "Provincia": "AR",
+    "Comune": "Sansepolcro",
+    "Fiume": "Tevere a ",
+    "Lat": "43.5653",
+    "Lon": "12.1207"
+  },
+  {
+    "IDStazione": "TOS03004006",
+    "Nome": "Santuario della Salute",
+    "Provincia": "MS",
+    "Comune": "Carrara",
+    "Fiume": "Gragnana a ",
+    "Lat": "44.0800380080557",
+    "Lon": "10.0958970785141"
+  },
+  {
+    "IDStazione": "TOS01005791",
+    "Nome": "Sasso d'Ombrone",
+    "Provincia": "GR",
+    "Comune": "Cinigiano",
+    "Fiume": "OmbroneGR a ",
+    "Lat": "42.9348841152103",
+    "Lon": "11.321926262079"
+  },
+  {
+    "IDStazione": "TOS03004508",
+    "Nome": "Sbarchino",
+    "Provincia": "SI",
+    "Comune": "Chiusi",
+    "Fiume": "Lago di Chiusi a ",
+    "Lat": "43.0526666666667",
+    "Lon": "11.9582611111111"
+  },
+  {
+    "IDStazione": "TOS03005577",
+    "Nome": "Scarlino",
+    "Provincia": "GR",
+    "Comune": "Scarlino",
+    "Fiume": "Rigiolato a ",
+    "Lat": "42.9388703207808",
+    "Lon": "10.8379950057989"
+  },
+  {
+    "IDStazione": "TOS02004028",
+    "Nome": "Seravezza 1",
+    "Provincia": "LU",
+    "Comune": "Seravezza",
+    "Fiume": "Versilia a ",
+    "Lat": "43.9928145004899",
+    "Lon": "10.2235025167465"
+  },
+  {
+    "IDStazione": "TOS02004029",
+    "Nome": "Seravezza 2",
+    "Provincia": "LU",
+    "Comune": "Seravezza",
+    "Fiume": "Versilia a ",
+    "Lat": "43.9921892895115",
+    "Lon": "10.2227085828781"
+  },
+  {
+    "IDStazione": "TOS01004795",
+    "Nome": "Sesto Fiorentino",
+    "Provincia": "FI",
+    "Comune": "Sesto Fiorentino",
+    "Fiume": "Fosso Reale a ",
+    "Lat": "43.823151241",
+    "Lon": "11.1932976154"
+  },
+  {
+    "IDStazione": "TOS03004513",
+    "Nome": "Sinalunga",
+    "Provincia": "SI",
+    "Comune": "Sinalunga",
+    "Fiume": "Foenna a ",
+    "Lat": "43.2229458847942",
+    "Lon": "11.7594560120848"
+  },
+  {
+    "IDStazione": "TOS03000109",
+    "Nome": "Soliera",
+    "Provincia": "MS",
+    "Comune": "Fivizzano",
+    "Fiume": "Aulella a ",
+    "Lat": "44.2023201756353",
+    "Lon": "10.0625002384186"
+  },
+  {
+    "IDStazione": "TOS03005615",
+    "Nome": "Sovata",
+    "Provincia": "GR",
+    "Comune": "Castiglione della Pescaia",
+    "Fiume": "Sovata a ",
+    "Lat": "42.8948466871321",
+    "Lon": "11.0058116912842"
+  },
+  {
+    "IDStazione": "TOS01005461",
+    "Nome": "SP Lodano",
+    "Provincia": "PI",
+    "Comune": "Monteverdi Marittimo",
+    "Fiume": "Cornia a ",
+    "Lat": "43.1115868263753",
+    "Lon": "10.724056583658"
+  },
+  {
+    "IDStazione": "TOS03005897",
+    "Nome": "SP323 Amiatina",
+    "Provincia": "GR",
+    "Comune": "Orbetello",
+    "Fiume": "Albegna a ",
+    "Lat": "42.518598",
+    "Lon": "11.241916"
+  },
+  {
+    "IDStazione": "TOS03005282",
+    "Nome": "SR206 Emilia",
+    "Provincia": "LI",
+    "Comune": "Collesalvetti",
+    "Fiume": "Scolmatore a ",
+    "Lat": "43.6252379481862",
+    "Lon": "10.4612114404755"
+  },
+  {
+    "IDStazione": "TOS03005889",
+    "Nome": "SR74 Maremmana",
+    "Provincia": "GR",
+    "Comune": "Manciano",
+    "Fiume": "Elsa a ",
+    "Lat": "42.545229",
+    "Lon": "11.34708"
+  },
+  {
+    "IDStazione": "TOS01005342",
+    "Nome": "Stagno",
+    "Provincia": "LI",
+    "Comune": "Collesalvetti",
+    "Fiume": "Scolmatore a ",
+    "Lat": "43.5999732433535",
+    "Lon": "10.3521305322647"
+  },
+  {
+    "IDStazione": "TOS03005417",
+    "Nome": "Steccaia",
+    "Provincia": "PI",
+    "Comune": "Riparbella",
+    "Fiume": "Cecina a ",
+    "Lat": "43.33996839236634",
+    "Lon": "10.573541042711962"
+  },
+  {
+    "IDStazione": "TOS03005415",
+    "Nome": "Steccaia Q",
+    "Provincia": "PI",
+    "Comune": "Riparbella",
+    "Fiume": "Cecina a ",
+    "Lat": "43.3399683912422",
+    "Lon": "10.5735410356517"
+  },
+  {
+    "IDStazione": "TOS01004379",
+    "Nome": "Stia",
+    "Provincia": "AR",
+    "Comune": "Pratovecchio Stia",
+    "Fiume": "Arno a ",
+    "Lat": "43.8005111764992",
+    "Lon": "11.7057019472122"
+  },
+  {
+    "IDStazione": "TOS01004725",
+    "Nome": "Strada in Chianti",
+    "Provincia": "FI",
+    "Comune": "Greve in Chianti",
+    "Fiume": "Ema a ",
+    "Lat": "43.664319974058",
+    "Lon": "11.3145424576712"
+  },
+  {
+    "IDStazione": "TOS01004411",
+    "Nome": "Subbiano",
+    "Provincia": "AR",
+    "Comune": "Capolona",
+    "Fiume": "Arno a ",
+    "Lat": "43.5716798959852",
+    "Lon": "11.8678462233037"
+  },
+  {
+    "IDStazione": "TOS01004723",
+    "Nome": "Tavarnuzze",
+    "Provincia": "FI",
+    "Comune": "Impruneta",
+    "Fiume": "Greve a ",
+    "Lat": "43.712480147",
+    "Lon": "11.217965901"
+  },
+  {
+    "IDStazione": "TOS03004575",
+    "Nome": "Terranuova",
+    "Provincia": "AR",
+    "Comune": "Terranova Bracciolini",
+    "Fiume": "Ciuffenna a ",
+    "Lat": "43.5561311674585",
+    "Lon": "11.5980628728866"
+  },
+  {
+    "IDStazione": "TOS03004003",
+    "Nome": "Torano",
+    "Provincia": "MS",
+    "Comune": "Carrara",
+    "Fiume": "Carrione (ramo di Torano) a ",
+    "Lat": "44.0910352460468",
+    "Lon": "10.1033321619034"
+  },
+  {
+    "IDStazione": "TOS02004081",
+    "Nome": "Torre del Lago",
+    "Provincia": "LU",
+    "Comune": "Viareggio",
+    "Fiume": "Lago Massaciuccoli a ",
+    "Lat": "43.8318153682703",
+    "Lon": "10.3068336557152"
+  },
+  {
+    "IDStazione": "TOS01004921",
+    "Nome": "Turbone",
+    "Provincia": "FI",
+    "Comune": "Montelupo Fiorentino",
+    "Fiume": "Pesa a ",
+    "Lat": "43.7186054635669",
+    "Lon": "11.0359114408493"
+  },
+  {
+    "IDStazione": "TOS03004847",
+    "Nome": "Variante Pratese",
+    "Provincia": "PO",
+    "Comune": "Agliana",
+    "Fiume": "Calice a ",
+    "Lat": "43.888879",
+    "Lon": "11.020091"
+  },
+  {
+    "IDStazione": "TOS01005489",
+    "Nome": "Vecchia SS Aurelia",
+    "Provincia": "LI",
+    "Comune": "Campiglia Marittima",
+    "Fiume": "Cornia a ",
+    "Lat": "43.0190101380753",
+    "Lon": "10.6139630729366"
+  },
+  {
+    "IDStazione": "TOS02004365",
+    "Nome": "Vecchiano",
+    "Provincia": "PI",
+    "Comune": "Vecchiano",
+    "Fiume": "Serchio a ",
+    "Lat": "43.7805140870197",
+    "Lon": "10.3988868951053"
+  },
+  {
+    "IDStazione": "TOS20000002",
+    "Nome": "Vecchiano Q",
+    "Provincia": "PI",
+    "Comune": "Vecchiano",
+    "Fiume": "---",
+    "Lat": "43.7824002502",
+    "Lon": "10.3997183799"
+  },
+  {
+    "IDStazione": "TOS02004091",
+    "Nome": "Viareggio 1",
+    "Provincia": "LU",
+    "Comune": "Viareggio",
+    "Fiume": "Canale Burlamacca a ",
+    "Lat": "43.8676683126113",
+    "Lon": "10.2594816684723"
+  },
+  {
+    "IDStazione": "TOS02004101",
+    "Nome": "Viareggio 2",
+    "Provincia": "LU",
+    "Comune": "Viareggio",
+    "Fiume": "Canale Burlamacca a ",
+    "Lat": "43.8673163749179",
+    "Lon": "10.2585133910179"
+  }
+]
