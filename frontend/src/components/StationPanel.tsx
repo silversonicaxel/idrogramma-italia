@@ -26,12 +26,15 @@ export default function StationPanel({ station, onClose }: Props) {
     const div = chartRef.current;
     if (!div) return;
     const serie = station.serie ?? [];
+    // serie dense (catch-up, 1 punto/ora): i marker si sovrappongono in una
+    // massa; serie radi o il singolo punto di adesso: senza marker non si vede nulla
+    const radi = serie.length <= 30;
     const tracce: unknown[] = [
       {
         x: serie.map((p) => p.ts),
         y: serie.map((p) => p.level_m),
         type: 'scatter',
-        mode: 'lines+markers', // col singolo punto di adesso la linea non esiste ancora
+        mode: radi ? 'lines+markers' : 'lines',
         name: 'livello',
         line: { color: '#2166ac', width: 2 },
         marker: { size: 7 },
