@@ -51,9 +51,17 @@ def build(con: sqlite3.Connection) -> None:
         "WHERE ts >= ? AND level_m IS NOT NULL ORDER BY ts",
         (since,),
     ):
-        series.setdefault((r["source"], r["station_id"]), []).append(
-            {"ts": r["ts"], "level_m": r["level_m"]}
-        )
+        # Serie del grafico: 1 punto/ora (l'ultimo dell'ora, ts reale).
+        # Le fonti snapshot (1-2 letture/giorno) non cambiano; le serie
+        # dense (catch-up ER, griglia 5') collassano da ~290 a ~24
+        # punti/giorno: il grafico resta leggibile e stations.json non
+        # pesa 6 MB. I dati raw restano nel db (percentili, media).
+        ora = r["ts"][:13]
+        punti = series.setdefault((r["source"], r["station_id"]), [])
+        if punti and punti[-1]["ts"][:13] == ora:
+            punti[-1] = {"ts": r["ts"], "level_m": r["level_m"]}
+        else:
+            punti.append({"ts": r["ts"], "level_m": r["level_m"]})
 
     stations_out = []
     soglie_query = """
