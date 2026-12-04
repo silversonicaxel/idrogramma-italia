@@ -55,6 +55,7 @@ export default function App() {
           onSelect={onSelect}
           onLegendToggle={onLegendToggle}
           urlStazione={urlStazione}
+          selezionata={selected}
         />
 
         <div id="legenda" className={legendOpen ? 'aperta' : ''}>

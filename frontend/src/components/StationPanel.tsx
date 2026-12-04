@@ -53,7 +53,7 @@ export default function StationPanel({ station, onClose }: Props) {
         line: { color: '#66c2a5', dash: 'dot' },
       });
     }
-    Plotly.react(div, tracce, LAYOUT, { responsive: true });
+    Plotly.react(div, tracce, LAYOUT, { responsive: true, displaylogo: false });
     return () => Plotly.purge(div);
   }, [station]);
 

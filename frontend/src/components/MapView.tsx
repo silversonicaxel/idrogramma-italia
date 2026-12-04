@@ -11,9 +11,11 @@ interface Props {
   onLegendToggle: () => void;
   /** ?stazione=er:12765 dall'URL: al load centra la vista sulla stazione */
   urlStazione?: string | null;
+  /** stazione aperta nel pannello: il suo cerchio pulsa viola */
+  selezionata?: Station | null;
 }
 
-export default function MapView({ stazioni, onSelect, onLegendToggle, urlStazione }: Props) {
+export default function MapView({ stazioni, onSelect, onLegendToggle, urlStazione, selezionata }: Props) {
   const mapDiv = useRef<HTMLDivElement | null>(null);
 
   // la mappa nasce solo quando i dati sono pronti: source e layer vengono
@@ -91,6 +93,9 @@ export default function MapView({ stazioni, onSelect, onLegendToggle, urlStazion
         id: 'cerchi',
         type: 'circle',
         source: 'stazioni',
+        filter: selezionata
+          ? ['!', ['==', ['concat', ['get', 'source'], ':', ['get', 'id']], `${selezionata.source}:${selezionata.id}`]]
+          : true,
         paint: {
           'circle-color': ['get', 'colore'],
           'circle-radius': 7,
@@ -98,6 +103,23 @@ export default function MapView({ stazioni, onSelect, onLegendToggle, urlStazion
           // NB: match() qui non accetta booleani, serve case/==
           'circle-stroke-width': ['case', ['==', ['get', 'sottozero'], true], 2.5, 1],
           'circle-stroke-color': ['case', ['==', ['get', 'sottozero'], true], '#b2182b', '#fff'],
+        },
+      });
+
+      // alone viola/lilla pulsante sulla stazione selezionata: un layer a parte
+      // con opacity che respira, il cerchio originario è nascosto dal filtro
+      map.addLayer({
+        id: 'selezionata',
+        type: 'circle',
+        source: 'stazioni',
+        filter: selezionata
+          ? ['==', ['concat', ['get', 'source'], ':', ['get', 'id']], `${selezionata.source}:${selezionata.id}`]
+          : ['==', ['get', 'id'], '__nessuna__'],
+        paint: {
+          'circle-color': '#9b59b6',
+          'circle-radius': 7,
+          'circle-stroke-width': 2.5,
+          'circle-stroke-color': '#fff',
         },
       });
 
@@ -113,6 +135,41 @@ export default function MapView({ stazioni, onSelect, onLegendToggle, urlStazion
 
     return () => map.remove();
   }, [stazioni, onSelect, onLegendToggle, urlStazione]);
+
+  // la selezione cambia i filtri di 'cerchi' e 'selezionata' e fa partire il
+  // polso (rAF): l'effect della mappa sopra non deve dipendere da `selezionata`
+  // o ricreerebbe tutta la mappa a ogni click
+  useEffect(() => {
+    const map = window.__map as maplibregl.Map | undefined;
+    if (!map || !map.isStyleLoaded()) return;
+    const chiave = selezionata ? `${selezionata.source}:${selezionata.id}` : null;
+
+    map.setFilter(
+      'cerchi',
+      chiave
+        ? ['!', ['==', ['concat', ['get', 'source'], ':', ['get', 'id']], chiave]]
+        : true,
+    );
+    map.setFilter(
+      'selezionata',
+      chiave
+        ? ['==', ['concat', ['get', 'source'], ':', ['get', 'id']], chiave]
+        : ['==', ['get', 'id'], '__nessuna__'],
+    );
+
+    // polso: raggio fisso, respiro sull'opacity dell'alone
+    let raf = 0;
+    const t0 = performance.now();
+    const tick = (t: number) => {
+      const fase = (t - t0) / 1200; // periodo del respiro, ms
+      const onda = (Math.sin(fase * 2 * Math.PI) + 1) / 2; // 0..1 morbido
+      map.setPaintProperty('selezionata', 'circle-stroke-opacity', 0.35 + 0.65 * onda);
+      map.setPaintProperty('selezionata', 'circle-opacity', 0.55 + 0.45 * onda);
+      raf = requestAnimationFrame(tick);
+    };
+    if (chiave) raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [selezionata]);
 
   return <div id="mappa" ref={mapDiv} />;
 }
