@@ -29,6 +29,8 @@ export default function StationPanel({ station, onClose }: Props) {
     // serie dense (catch-up, 1 punto/ora): i marker si sovrappongono in una
     // massa; serie radi o il singolo punto di adesso: senza marker non si vede nulla
     const radi = serie.length <= 30;
+    // la spline ammorbidisce i giunti orari delle serie dense; sulle radi
+    // gonfia gli spike isolati (overshoot) — meglio i segmenti retti
     const tracce: unknown[] = [
       {
         x: serie.map((p) => p.ts),
@@ -36,7 +38,10 @@ export default function StationPanel({ station, onClose }: Props) {
         type: 'scatter',
         mode: radi ? 'lines+markers' : 'lines',
         name: 'livello',
-        line: { color: '#2166ac', width: 2 },
+        line: {
+          color: '#2166ac', width: 2,
+          shape: radi ? 'linear' : 'spline', smoothing: 1.2,
+        },
         marker: { size: 7 },
       },
     ];
