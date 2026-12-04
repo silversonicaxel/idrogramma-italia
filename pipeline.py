@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Entrypoint della pipeline.
 
-  python pipeline.py            # harvest + build (ogni 30 min da Actions)
-  python pipeline.py nightly    # ricalcolo percentili + build (job notturno)
+  python pipeline.py                  # harvest (tutte) + build
+  python pipeline.py harvest er ve    # solo alcune fonti (Actions: er-ve / tos)
+  python pipeline.py nightly          # ricalcolo percentili + build (job notturno)
 
 Aggiungere una regione = aggiungere una classe in connectors/ e una riga
 in REGISTRY qui sotto. Tutto il resto è condiviso.
@@ -24,8 +25,8 @@ REGISTRY = {
 ENABLED = ["er", "ve", "tos"]
 
 
-def harvest() -> None:
-    """Raccoglie da tutte le fonti in ENABLED.
+def harvest(sources: list[str] | None = None) -> None:
+    """Raccoglie dalle fonti richieste (default: tutte in ENABLED).
 
     Una fonte che fallisce NON fa uscire la pipeline con errore: l'errore è
     registrato in sources_health (visibile sul sito nel footer e in /dati)
@@ -33,7 +34,7 @@ def harvest() -> None:
     commit di GitHub Actions, facendo perdere i dati delle altre regioni.
     """
     con = db.connect()
-    for source_id in ENABLED:
+    for source_id in (sources or ENABLED):
         connector = REGISTRY[source_id]()
         try:
             result = connector.harvest(con)
@@ -85,10 +86,18 @@ if __name__ == "__main__":
         default="harvest",
         choices=["harvest", "nightly", "build"],
     )
+    parser.add_argument(
+        "fonti",
+        nargs="*",
+        help="con harvest: fonti da raccogliere (default: tutte)",
+    )
     args = parser.parse_args()
     if args.command == "harvest":
         # il sito va aggiornato comunque: mostra anche lo stato "fonte in errore"
-        harvest()
+        sconosciute = set(args.fonti) - set(ENABLED)
+        if sconosciute:
+            parser.error(f"fonti sconosciute: {', '.join(sorted(sconosciute))}")
+        harvest(args.fonti or None)
         build()
     elif args.command == "nightly":
         nightly()

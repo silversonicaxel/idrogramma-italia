@@ -7,8 +7,8 @@ on:
 permissions:
   contents: write             # commit dei dati sul repo stesso
 
-# Condiviso con nightly: un solo job alla volta scrive idrogramma.db,
-# cosi' due run non si pestano i piedi sul push.
+# Condiviso con harvest-tos e nightly: un solo job alla volta scrive
+# idrogramma.db, cosi' due run non si pestano i piedi sul push.
 concurrency:
   group: data-commit
   cancel-in-progress: false
@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - run: python pipeline.py harvest
+      - run: python pipeline.py harvest er ve
 
       # Fase skeleton: il DB viaggia nel repo (in produzione -> Cloudflare D1).
       - name: commit dati
@@ -33,7 +33,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "nessun dato nuovo"
           else
-            git commit -m "dati $(date -u '+%Y-%m-%d %H:%M') UTC"
+            git commit -m "dati er-ve $(date -u '+%Y-%m-%d %H:%M') UTC"
             # main puo' essersi mosso mentre la run girava: il db e' binario,
             # un conflitto di rebase non e' risolvibile a mano. I dati di
             # questa run si scartano (il giro dopo li ricollecta): meglio un

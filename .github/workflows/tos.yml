@@ -1,0 +1,51 @@
+name: harvest-tos
+on:
+  schedule:
+    - cron: "16,46 * * * *"   # sfasato da harvest (er-ve a :13/:43): le
+                              # sovrapposizioni le ordina il lock data-commit
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Condiviso con harvest e nightly: un solo job alla volta scrive idrogramma.db.
+concurrency:
+  group: data-commit
+  cancel-in-progress: false
+
+jobs:
+  tos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+
+      # SIR ammette ~1 richiesta/90s sull'endpoint station: il connector
+      # gira le stazioni a fette (libro station_polls) e si ferma al
+      # budget di ~20' — la rete di 195 e' coperta in ~7h.
+      - run: python pipeline.py harvest tos
+
+      - name: commit dati
+        run: |
+          git config user.name "idrogramma-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add idrogramma.db frontend/static/data
+          if git diff --cached --quiet; then
+            echo "nessun dato nuovo"
+          else
+            git commit -m "dati tos $(date -u '+%Y-%m-%d %H:%M') UTC"
+            # main puo' essersi mosso mentre la run girava: il db e' binario,
+            # un conflitto di rebase non e' risolvibile a mano. I dati di
+            # questa run si scartano (il giro dopo li ricollecta): meglio un
+            # warning che una run rossa che non dice nulla di nuovo.
+            if git pull --rebase; then
+              git push
+            else
+              echo "::warning::main e' andato avanti durante la run: dati scartati, il prossimo giro li ricollecta"
+              git rebase --abort >/dev/null 2>&1 || true
+              git reset --hard origin/main
+            fi
+          fi

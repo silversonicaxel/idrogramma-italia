@@ -10,3 +10,4 @@ idrogramma.db-shm
 frontend/node_modules/
 frontend/dist/
 .zcode/
+.github/hooks/
