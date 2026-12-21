@@ -60,4 +60,18 @@ CREATE TABLE IF NOT EXISTS station_polls (
   PRIMARY KEY (source, station_id)
 );
 
+-- Soglie anti-piena per stazione con la data del walk che le ha lette
+-- (Veneto: feed XML ARPAV, ~114 richieste per walk, si fa 1 volta/giorno).
+-- Si cachano anche i None: una DGR che revoca una soglia deve propagarsi.
+-- sensore = nome del sensore di livello ufficiale (PARAMNM del feed XML):
+-- il feed REST puo' pubblicare piu' sensori per lo stesso codseqst.
+CREATE TABLE IF NOT EXISTS soglie_cache (
+  source     TEXT NOT NULL,
+  station_id TEXT NOT NULL,
+  soglia1 REAL, soglia2 REAL, soglia3 REAL,
+  sensore    TEXT,
+  ts         TEXT NOT NULL,
+  PRIMARY KEY (source, station_id)
+);
+
 CREATE INDEX IF NOT EXISTS idx_readings_ts ON readings(ts);

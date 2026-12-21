@@ -30,7 +30,10 @@ def _migra(con: sqlite3.Connection) -> None:
     colonne = {r[1] for r in con.execute("PRAGMA table_info(stations)")}
     if "regione" not in colonne:
         con.execute("ALTER TABLE stations ADD COLUMN regione TEXT")
-        con.commit()
+    colonne = {r[1] for r in con.execute("PRAGMA table_info(soglie_cache)")}
+    if "sensore" not in colonne:
+        con.execute("ALTER TABLE soglie_cache ADD COLUMN sensore TEXT")
+    con.commit()
 
 
 def save_harvest(con: sqlite3.Connection, harvest: Harvest) -> int:

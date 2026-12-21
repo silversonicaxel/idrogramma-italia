@@ -62,7 +62,11 @@ la fonte. Il feed include stazioni lago/diga e otto stazioni fuori regione
 **Veneto** — ARPAV, REST "dati in diretta" (JSON, ~120 stazioni LIDRO).
 Una riga per stazione con l'ultimo livello trasmesso; ora locale
 Europe/Rome convertita in UTC; livelli riferiti allo zero locale, anche
-negativi. Dati ARPAV — citare sempre la fonte.
+negativi. Le soglie anti-piena (gialla/arancione/rossa, DGR del CFD
+Veneto) arrivano dai feed XML del portale meteo (`stazioni_idro.xml` +
+XML per stazione con `GUARDIA1/2/3`, 38 stazioni sogliate; il walk di
+114 richieste è cachato in `soglie_cache`, si rifà una volta al giorno).
+Feed XML dichiarato CC BY 4.0 — citare sempre la fonte.
 
 **Toscana** — SIR (sir.toscana.it/idrometria-pub), rete idrometrica
 ~195 stazioni; JSON via chiamata per stazione; dataora locale
@@ -95,8 +99,12 @@ in `pipeline.py`.
    storia) e i domini Dext3r (simc.arpaer.it e varianti) non rispondono
    dalla nostra rete — l'indagine serve da browser/rete diversa, oppure
    richiesta formale ad Arpae (accesso ai dati ambientali).
-3. **Soglie ARPAV** — indagine sull'API/app "Fiumi Veneto" o richiesta al
-   CFD Veneto: porta l'allerta piena sulle 120 stazioni venete.
+3. ~~**Soglie ARPAV**~~ — **fatto (21/12/2026)**: la REST non le espone,
+   ma il portale meteo ARPAV le pubblica nei feed XML per stazione
+   (`GUARDIA1/2/3` = gialla/arancione/rossa della DGR vigente, CC BY 4.0
+   dichiarato nel feed): 38 stazioni venete sogliate su 120, walk giornaliero
+   cachato in `soglie_cache`. L'allerta di piena copre ora tutte e tre
+   le regioni attive.
 4. ~~**Giorno idrologico su fuso Roma**~~ — **fatto (21/12/2026)**: i
    percentili ora si calcolano sul giorno civile italiano (`Europe/Rome`:
    `core/percentiles.py` raggruppa per giorno Roma, `core/sitejson.py`
