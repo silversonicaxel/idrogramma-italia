@@ -5,13 +5,18 @@ dell'anno (con wrap a cavallo di fine anno), quantili al 5%.
 Serve storia: finché il backfill non c'è, la tabella resta vuota e
 il sito mostra solo le soglie regionali.
 
-TODO roadmap: giorno idrologico su fuso Roma (qui si usa il giorno UTC).
+Il giorno di aggregazione è il giorno civile italiano (Europe/Rome),
+non UTC: le medie non hanno il gradino DST e confrontano con le
+statistiche che pubblicano ARPAV/Arpae.
 """
 from __future__ import annotations
 
 import sqlite3
-from datetime import date
+from datetime import date, datetime
 from statistics import quantiles
+from zoneinfo import ZoneInfo
+
+ROME = ZoneInfo("Europe/Rome")
 
 WINDOW_DAYS = 7
 MIN_YEARS = 5     # anni distinti di storia, sotto non ha senso
@@ -24,7 +29,7 @@ def _daily_means(con: sqlite3.Connection) -> dict[tuple[str, str], dict[str, flo
     ).fetchall()
     daily: dict[tuple[str, str], dict[str, list[float]]] = {}
     for r in rows:
-        day = r["ts"][:10]                      # giorno UTC (TODO: fuso Roma)
+        day = datetime.fromisoformat(r["ts"]).astimezone(ROME).date().isoformat()
         daily.setdefault((r["source"], r["station_id"]), {}).setdefault(
             day, []
         ).append(r["level_m"])

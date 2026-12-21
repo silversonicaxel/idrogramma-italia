@@ -8,6 +8,7 @@ from pathlib import Path
 
 import yaml
 
+from .percentiles import ROME
 from .status import classify_percentile, classify_soglie
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -28,7 +29,9 @@ def build(con: sqlite3.Connection) -> None:
     now = datetime.now(timezone.utc)
     regione_fonti = _regione_fonti()
 
-    doy = now.timetuple().tm_yday
+    # doy del giorno civile italiano: i percentili in tabella sono su
+    # giorni Europe/Rome, tra mezzanotte e l'1:00 locali UTC direbbe domani
+    doy = now.astimezone(ROME).timetuple().tm_yday
     pct_by_station = {
         (r["source"], r["station_id"]): r
         for r in con.execute("SELECT * FROM percentiles WHERE doy=?", (doy,))
