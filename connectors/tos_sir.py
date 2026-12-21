@@ -20,8 +20,8 @@ API del portale sir.toscana.it, scoperta dal traffico della pagina
   - nessun endpoint storico pubblico trovato -> nessun catch_up (il
     valore del dettaglio e' solo l'ultimo snapshot orario di ARPAV/CFR)
   - soglie non esposte -> None (le soglie Toscana sono documenti del CFR,
-    da integrare eventualmente in futuro)
-  - il feed include anche stazioni lago/invaso: kind=incerto
+    da integrare eventualmente in futuro; i nomi tipo "Diga"/"Cassa" sono
+    classificati lago_diga da base.classifica_stazione)
 """
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ from zoneinfo import ZoneInfo
 import requests
 
 from core import db
-from .base import Connector, Harvest, Reading, Station
+from .base import Connector, Harvest, Reading, Station, classifica_stazione
 
 FEED_URL = "https://www.sir.toscana.it/monitoraggio/actions.php"
 ROMEO_TZ = ZoneInfo("Europe/Rome")   # il feed non porta l'offset
@@ -100,7 +100,7 @@ class TosSir(Connector):
                     name=feat.get("Nome") or f"stazione {sid}",
                     lat=float(feat["Lat"]),
                     lon=float(feat["Lon"]),
-                    kind="incerto",
+                    kind=classifica_stazione(feat.get("Nome") or ""),
                 )
             )
 

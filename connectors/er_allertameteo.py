@@ -8,8 +8,8 @@ Dettagli scoperti sul campo:
     alcuni slot tenendo per ogni stazione la lettura piu' recente;
   - coordinate come gradi decimali x100000, interi;
   - soglia = 0 significa "non definita" -> None;
-  - il feed include anche stazioni lago/diga (es. "Molato Diga"): kind=incerto
-    finche' non avremo una classificazione pulita;
+  - il feed include anche stazioni lago/diga (es. "Molato Diga", quote
+    d'invaso: classificate lago_diga da base.classifica_stazione);
   - e stazioni FUORI regione: il Po a monte (Piemonte/Lombardia) che Arpae
     ripubblica per il monitoraggio delle piene in arrivo, piu' Conca Diga
     (Marche). Quelle in REGIONE_FUORI_ER dichiarano la regione vera; tutte
@@ -24,7 +24,7 @@ from datetime import datetime, timezone
 import requests
 
 from core import db
-from .base import Connector, Harvest, Reading, Station
+from .base import Connector, Harvest, Reading, Station, classifica_stazione
 
 SENSORS_URL = (
     "https://allertameteo.regione.emilia-romagna.it"
@@ -90,7 +90,7 @@ class ErAllertaMeteo(Connector):
                         name=raw.get("nomestaz") or f"stazione {sid}",
                         lat=int(raw["lat"]) / 100_000,
                         lon=int(raw["lon"]) / 100_000,
-                        kind="incerto",
+                        kind=classifica_stazione(raw.get("nomestaz") or ""),
                         regione=REGIONE_FUORI_ER.get(sid),
                         soglia1=raw.get("soglia1") or None,
                         soglia2=raw.get("soglia2") or None,

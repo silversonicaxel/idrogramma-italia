@@ -62,17 +62,26 @@ export default function StationPanel({ station, onClose }: Props) {
     classe === 'osservata' && station.soglie && station.soglie[0] !== null
       ? ` — livello sotto la soglia 1 di piena (${station.soglie[0]} m)`
       : '';
+  const lagoDiga = station.kind === 'lago_diga';
 
   return (
     <aside id="pannello">
       <button className="chiudi" title="chiudi" onClick={onClose}>×</button>
       <h2>{station.nome}</h2>
+      {lagoDiga && (
+        <div className="lago-diga">
+          <b>Lago/diga</b> — quota d'invaso: non confrontabile con soglie di piena o
+          banda storica dei fiumi
+        </div>
+      )}
       <div id="p-info">
         <b style={{ color: coloreStazione(station) }}>{ETICHETTE[classe] || classe}{dettaglio}</b>
         <br />
         Livello: <b>{fmtLivello(station.livello_m)}</b> · aggiornato {fmtOra(station.ts)}<br />
         Soglie regionali: {(station.soglie ?? []).map((v) => (v === null ? '—' : v)).join(' / ') || '—'} m<br />
-        {station.banda_storica ? (
+        {lagoDiga ? (
+          'Banda storica: non calcolata (lago/diga)'
+        ) : station.banda_storica ? (
           <>
             Banda storica oggi: p10 {station.banda_storica.p10} · p50 {station.banda_storica.p50} ·
             p90 {station.banda_storica.p90} m
@@ -80,7 +89,7 @@ export default function StationPanel({ station, onClose }: Props) {
         ) : (
           'Banda storica: non ancora disponibile (serve il backfill)'
         )}
-        {station.livello_m != null && station.livello_m < 0 && (
+        {!lagoDiga && station.livello_m != null && station.livello_m < 0 && (
           <div className="secca">
             <b>⚠ sotto lo zero idrometrico ({station.livello_m.toFixed(2)} m)</b> — livello più
             basso del riferimento fisso della stazione: secca oggettiva

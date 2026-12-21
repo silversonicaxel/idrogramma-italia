@@ -6,10 +6,34 @@ così core/ non sa nulla delle differenze regionali.
 """
 from __future__ import annotations
 
+import re
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from datetime import datetime
 from sqlite3 import Connection
+
+# Stazioni lago/diga: leggono quote d'invaso (sul livello del mare o sulla
+# scala della diga), non livelli su zero idrometrico. Percentili e soglie
+# di piena non c'entrano con la gestione degli invasi: vanno escluse.
+# Le casse di espansione sono bacini gestiti: stessa famiglia (il livello
+# segue la regolazione dell'invaso, non l'idrologia del fiume).
+# Word boundaries per non beccare "Pontelagoscuro" (ponte-lago-scuro);
+# "Torre del Lago" (LU) e' il canale emissario, non il lago: eccezione.
+_LAGO_DIGA = re.compile(
+    r"\b(?:lago|diga|invaso|cassa|casse|navigarda|serbatoio|sbarramento)\b"
+    r"|laghetto|ridracoli|suviana|molato\b",
+    re.IGNORECASE,
+)
+_ECCEZIONI = re.compile(r"torre del lago", re.IGNORECASE)
+
+
+def classifica_stazione(nome: str) -> str:
+    """fiume | lago_diga dal nome della stazione. Il vecchio default dei
+    connector era `incerto` per tutto: qui la chiamata è esplicita e
+    testata sui nomi veri delle tre regioni (vedi tests/test_classifica)."""
+    if _ECCEZIONI.search(nome):
+        return "fiume"
+    return "lago_diga" if _LAGO_DIGA.search(nome) else "fiume"
 
 
 @dataclass

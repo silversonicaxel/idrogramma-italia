@@ -8,6 +8,9 @@ il sito mostra solo le soglie regionali.
 Il giorno di aggregazione è il giorno civile italiano (Europe/Rome),
 non UTC: le medie non hanno il gradino DST e confrontano con le
 statistiche che pubblicano ARPAV/Arpae.
+
+Le stazioni lago/diga (kind='lago_diga', quote d'invaso) restano fuori:
+il loro livello segue la regolazione dell'invaso, non l'idrologia.
 """
 from __future__ import annotations
 
@@ -25,7 +28,9 @@ MIN_OBS = 30      # osservazioni nella finestra (5 anni x ~15 giorni x copertura
 
 def _daily_means(con: sqlite3.Connection) -> dict[tuple[str, str], dict[str, float]]:
     rows = con.execute(
-        "SELECT source, station_id, ts, level_m FROM readings WHERE level_m IS NOT NULL"
+        """SELECT r.source, r.station_id, r.ts, r.level_m FROM readings r
+           JOIN stations s ON s.source=r.source AND s.station_id=r.station_id
+           WHERE r.level_m IS NOT NULL AND s.kind != 'lago_diga'"""
     ).fetchall()
     daily: dict[tuple[str, str], dict[str, list[float]]] = {}
     for r in rows:

@@ -10,7 +10,7 @@ risponde in JSON con ~120 stazioni LIDRO. Dettagli scoperti sul campo:
   - livello puo' essere null (stazione muta al momento del feed):
     la stazione resta censita, la lettura no;
   - il feed include anche stazioni lago (es. "Lago di Garda a Peschiera
-    Navigarda"): kind=incerto finche' non avremo una classificazione pulita;
+    Navigarda"): classificate lago_diga da base.classifica_stazione;
   - codseqst e' l'identificativo stabile usato da tutto il portale ARPAV.
 
 Soglie anti-piena (gialla/arancione/rossa del CFD Veneto, DGR vigente):
@@ -43,7 +43,7 @@ from zoneinfo import ZoneInfo
 import requests
 
 from core import db
-from .base import Connector, Harvest, Reading, Station
+from .base import Connector, Harvest, Reading, Station, classifica_stazione
 
 FEED_URL = "https://api.arpa.veneto.it/REST/v1/meteo_meteogrammilivello"
 ANAGRAFICA_URL = "https://meteo.arpa.veneto.it/meteo/dati_meteo/xml/stazioni_idro.xml"
@@ -89,7 +89,7 @@ class VeArpav(Connector):
                     name=raw.get("nome_stazione") or f"stazione {sid}",
                     lat=float(raw["latitudine"]),
                     lon=float(raw["longitudine"]),
-                    kind="incerto",
+                    kind=classifica_stazione(raw.get("nome_stazione") or ""),
                     soglia1=g1,
                     soglia2=g2,
                     soglia3=g3,

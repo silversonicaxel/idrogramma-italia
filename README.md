@@ -111,8 +111,12 @@ in `pipeline.py`.
    `core/percentiles.py` raggruppa per giorno Roma, `core/sitejson.py`
    chiede il doy di Roma) — niente sfasamento notturno del confine UTC,
    niente artefatto DST, confrontabile con le statistiche ARPAV/Arpae.
-5. **Classificare stazioni lago/diga vs fiume** (Suviana, Ridracoli,
-   Molato Diga... leggono quote d'invaso su scale diverse).
+5. ~~**Classificare stazioni lago/diga vs fiume**~~ — **fatto (21/12/2026)**:
+   `base.classifica_stazione()` dai nomi (lago/diga/invaso/casse/navigarda,
+   più Suviana/Ridracoli/Molato; eccezione "Torre del Lago", canale): 22
+   stazioni `lago_diga` (12 ER, 2 VE, 8 TOS alla prossima rotazione). Escluse
+   dai percentili (quote d'invaso: regolazione, non idrologia); pannello con
+   avviso dedicato e cerchi in mappa con bordo scuro.
 6. **Gestione crescita del db** (~10 MB/giorno): retention raw >2 anni con
    medie giornaliere; migrazione su Cloudflare D1 al go-live.
 7. **Nuove regioni** — una alla volta, priorità alle API documentate e

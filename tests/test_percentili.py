@@ -20,6 +20,10 @@ def _ts(dt: datetime) -> str:
 def test_lettura_notturna_va_nel_giorno_civile_italiano(con):
     # 23:30 UTC = 00:30 del giorno dopo a Roma d'inverno; d'estate (+2)
     # il salto è alle 22:00 UTC. Il raggruppamento deve seguire Roma.
+    con.execute(
+        "INSERT INTO stations (source, station_id, name, lat, lon) VALUES (?,?,?,?,?)",
+        ("er", "E1", "Stazione Er", 44.5, 11.5),
+    )
     con.executemany(
         "INSERT INTO readings (source, station_id, ts, level_m) VALUES (?,?,?,?)",
         [("er", "E1", _ts(dt), 1.0) for dt in [
@@ -51,6 +55,22 @@ def test_recompute_scrive_i_doy_di_roma(con):
     r12 = con.execute(
         "SELECT n_obs FROM percentiles WHERE doy=12").fetchone()
     assert r12["n_obs"] == 90
+
+
+def test_lago_diga_fuori_dai_percentili(con):
+    # le lago/diga leggono quote d'invaso: il JOIN con stations le esclude
+    con.executemany(
+        "INSERT INTO stations (source, station_id, name, lat, lon, kind) VALUES (?,?,?,?,?,?)",
+        [("er", "F1", "Fiume", 44.5, 11.5, "fiume"),
+         ("er", "D1", "Diga di Prova", 44.5, 11.5, "lago_diga")],
+    )
+    con.executemany(
+        "INSERT INTO readings (source, station_id, ts, level_m) VALUES (?,?,?,?)",
+        [("er", sid, _ts(datetime(2020, 1, giorno, 12, tzinfo=timezone.utc)), 1.0)
+         for sid in ("F1", "D1") for giorno in range(4, 19)],
+    )
+    sorgenti = set(_daily_means(con))
+    assert sorgenti == {("er", "F1")}
 
 
 def test_sitejson_cerca_il_doy_di_roma(con, monkeypatch, tmp_path):

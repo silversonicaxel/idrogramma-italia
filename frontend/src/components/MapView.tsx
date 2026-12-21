@@ -85,6 +85,7 @@ export default function MapView({ stazioni, onSelect, onLegendToggle, urlStazion
               id: s.id,
               colore: coloreStazione(s),
               sottozero: sottoZero(s),
+              lagodiga: s.kind === 'lago_diga',
             },
           })),
         },
@@ -99,10 +100,17 @@ export default function MapView({ stazioni, onSelect, onLegendToggle, urlStazion
         paint: {
           'circle-color': ['get', 'colore'],
           'circle-radius': 7,
-          // anello rosso per le stazioni sotto lo zero idrometrico (secca oggettiva)
+          // anello rosso per le stazioni sotto lo zero idrometrico (secca oggettiva);
+          // bordo tratteggiato per lago/diga (quota d'invaso, non livello di fiume)
           // NB: match() qui non accetta booleani, serve case/==
-          'circle-stroke-width': ['case', ['==', ['get', 'sottozero'], true], 2.5, 1],
-          'circle-stroke-color': ['case', ['==', ['get', 'sottozero'], true], '#b2182b', '#fff'],
+          'circle-stroke-width': ['case',
+            ['==', ['get', 'sottozero'], true], 2.5,
+            ['==', ['get', 'lagodiga'], true], 2,
+            1],
+          'circle-stroke-color': ['case',
+            ['==', ['get', 'sottozero'], true], '#b2182b',
+            ['==', ['get', 'lagodiga'], true], '#333',
+            '#fff'],
         },
       });
 
