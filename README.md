@@ -11,7 +11,8 @@ Veneto (ARPAV) e Toscana (SIR), DB SQLite, motore percentili/soglie,
 sito statico React 19 + MapLibre + Plotly.
 
 Su Actions ogni fonte ha la sua cadenza autonoma: `harvest` (er+ve)
-ogni 30' dura ~25 s, `harvest-tos` ruota le stazioni SIR a fette
+ogni 30' dura ~25 s (una volta al giorno ~45 s: walk delle soglie
+ARPAV dai feed XML), `harvest-tos` ruota le stazioni SIR a fette
 (rate limit ~1 req/90s, copertura in ~7h), il nightly ricalcola i
 percentili. Una fonte che fallisce finisce in sources_health e non
 ferma le altre.
