@@ -75,6 +75,7 @@ export default function App() {
           <span title="nessuna lettura nelle ultime ore"><i style={{ background: '#cfd8dc' }} />senza dati</span>
           <span className="divisore" />
           <span title="livello negativo: più basso del riferimento fisso della stazione — secca oggettiva, visibile già oggi senza storico"><i className="anello" />sotto lo zero idrometrico</span>
+          <span title="lago, diga o cassa di espansione: legge la quota d'invaso, non il livello del fiume — esclusa da soglie e banda storica"><i className="anello lago" />lago / diga</span>
         </div>
 
         {selected && <StationPanel station={selected} onClose={onCloseSelected} />}

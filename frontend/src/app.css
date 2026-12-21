@@ -77,6 +77,7 @@ header p { margin: 0; font-size: 12px; color: #555; }
 #legenda span { white-space: nowrap; cursor: help; }
 #legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
 #legenda i.anello { background: #7f8c8d; box-shadow: 0 0 0 2px #b2182b; }
+#legenda i.anello.lago { box-shadow: 0 0 0 2px #333; }
 #legenda .gruppo { color: #777; font-size: 11px; font-style: italic; }
 #legenda .divisore { width: 1px; height: 18px; background: #ccc; cursor: default; }
 
