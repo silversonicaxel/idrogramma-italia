@@ -97,7 +97,11 @@ in `pipeline.py`.
    richiesta formale ad Arpae (accesso ai dati ambientali).
 3. **Soglie ARPAV** — indagine sull'API/app "Fiumi Veneto" o richiesta al
    CFD Veneto: porta l'allerta piena sulle 120 stazioni venete.
-4. **Giorno idrologico su fuso Roma** (i percentili ora usano il giorno UTC).
+4. ~~**Giorno idrologico su fuso Roma**~~ — **fatto (21/12/2026)**: i
+   percentili ora si calcolano sul giorno civile italiano (`Europe/Rome`:
+   `core/percentiles.py` raggruppa per giorno Roma, `core/sitejson.py`
+   chiede il doy di Roma) — niente sfasamento notturno del confine UTC,
+   niente artefatto DST, confrontabile con le statistiche ARPAV/Arpae.
 5. **Classificare stazioni lago/diga vs fiume** (Suviana, Ridracoli,
    Molato Diga... leggono quote d'invaso su scale diverse).
 6. **Gestione crescita del db** (~10 MB/giorno): retention raw >2 anni con
