@@ -110,17 +110,16 @@ def test_catch_up_griglia_oraria_idempotente(con, monkeypatch):
             "INSERT INTO stations (source, station_id, name, lat, lon) VALUES (?,?,?,?,?)",
             (s.source, s.station_id, s.name, s.lat, s.lon),
         )
-    # l'ultima lettura gia' salvata e' del 21/12 13:00 UTC
+    # una lettura vecchia nel db: la finestra fissa 24h la copre comunque
     con.execute(
         "INSERT INTO readings (source, station_id, ts, level_m) VALUES (?,?,?,?)",
         ("lom", "3062", "2026-12-21T13:00:00Z", 2.0),
     )
 
-    inserite = conn.catch_up(con)
-    # slot :00 nel range: 3062@13:00 (nuova), 14170@13:00, 8129@12:00.
-    # le 13:10/12:50/12:40 non sono griglia; il 20/12 di Spriana e' oltre
-    # la finestra 24h. La 3062@12:00... attenzione: la riga 3062 12:50
-    # no, la 13:00 e' la prima in DESC gia' sopra: idempotente col db.
+    conn.catch_up(con)
+    # slot :00 nel range (fixture fino a 3h prima dell'orologio del test):
+    # 3062@13:00 locale(12:00Z), 14170@13:00, 8129@12:00. Le 13:10/12:50/
+    # 12:40 non sono griglia; il 20/12 di Spriana e' oltre la finestra 24h
     righe = con.execute(
         "SELECT station_id, ts, level_m FROM readings WHERE source='lom' "
         "AND ts > '2026-12-22T00:00:00Z' ORDER BY ts").fetchall()

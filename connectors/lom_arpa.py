@@ -139,23 +139,16 @@ class LomArpa(Connector):
         )
 
     def catch_up(self, con: sqlite3.Connection) -> int:
-        """Riversa la serie oraria delle ultime 24h (slot :00, l'unica
-        che il db tiene: il grafico mostra 1 punto/ora). Idempotente."""
+        """Riversa la griglia oraria delle ultime 24h. Finestra fissa, non
+        delta da MAX(ts): colmare i buchi conta piu' che risparmiare 2k
+        righe che INSERT OR IGNORE scarta comunque (0.6s l'intera 24h)."""
         ids = [r[0] for r in con.execute(
             "SELECT station_id FROM stations WHERE source=?", (self.source_id,)
         )]
         if not ids:
             return 0
-        max_ts = con.execute(
-            "SELECT MAX(ts) FROM readings WHERE source=?", (self.source_id,)
-        ).fetchone()[0]
-        ora = datetime.now(timezone.utc).replace(tzinfo=None)
-        # si parte dall'ultimo dato salvato, al massimo 24h indietro (la
-        # prima volta che il db e' vuoto o fermo da mesi). max, non min:
-        # min scaricherebbe sempre l'intera finestra a ogni run
-        da = (datetime.fromisoformat(max_ts) if max_ts
-              else ora - CATCHUP_FINESTRA)
-        da = max(da.replace(tzinfo=None), ora - CATCHUP_FINESTRA)
+        da = (datetime.now(timezone.utc).replace(tzinfo=None)
+              - CATCHUP_FINESTRA)
         righe = self._live(self._where_sensori(
             ids, da.strftime("%Y-%m-%dT%H:%M:%S")))
 
