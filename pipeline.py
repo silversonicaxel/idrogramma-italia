@@ -3,7 +3,7 @@
 
   python pipeline.py                  # harvest (tutte) + build
   python pipeline.py harvest er ve    # solo alcune fonti (Actions: er-ve / tos)
-  python pipeline.py nightly          # ricalcolo percentili + build (job notturno)
+  python pipeline.py nightly          # consolidamento + retention + percentili + build
 
 Aggiungere una regione = aggiungere una classe in connectors/ e una riga
 in REGISTRY qui sotto. Tutto il resto è condiviso.
@@ -14,7 +14,7 @@ import argparse
 import sys
 
 from connectors import ErAllertaMeteo, TosSir, VeArpav
-from core import db, fonti, percentiles, sitejson
+from core import db, fonti, percentiles, retention, sitejson
 
 # Binding fonte -> connector. `enabled` rispecchia registry/sources.yaml.
 REGISTRY = {
@@ -62,6 +62,13 @@ def nightly() -> None:
                 print(f"catch-up {source_id}: {recuperate} letture recuperate")
         except Exception as exc:
             print(f"catch-up {source_id} ERRORE: {exc}", file=sys.stderr)
+
+    # consolidato e pulizia PRIMA dei percentili: il calcolo legge
+    # readings_daily, non i raw
+    giorni = retention.consolida_giorni(con)
+    print(f"giorni consolidati: {giorni}")
+    cancellate = retention.pulisci_raw(con)
+    print(f"retention raw: {cancellate} letture oltre {retention.RETENTION_DAYS} gg")
 
     n = percentiles.recompute(con)
     print(f"percentili ricalcolati: {n} righe (stazione x giorno)")

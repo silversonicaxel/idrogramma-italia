@@ -117,8 +117,15 @@ in `pipeline.py`.
    stazioni `lago_diga` (12 ER, 2 VE, 8 TOS alla prossima rotazione). Escluse
    dai percentili (quote d'invaso: regolazione, non idrologia); pannello con
    avviso dedicato e cerchi in mappa con bordo scuro.
-6. **Gestione crescita del db** (~10 MB/giorno): retention raw >2 anni con
-   medie giornaliere; migrazione su Cloudflare D1 al go-live.
+6. ~~**Gestione crescita del db**~~ — **fatto (22/12/2026)**, resa urgente
+   dal limite GitHub (100 MB/file: il db era a 94 MB e cresceva di ~20
+   MB/giorno): medie giornaliere per giorno civile Roma in `readings_daily`
+   (consolidamento notturno, il giorno aperto si riscrive), percentili che
+   leggono da lì, retention dei raw a 30 giorni con VACUUM, soglie in
+   `thresholds` scritte solo quando cambiano (erano 56k righe identiche).
+   Il db si stabilizza a ~70 MB; la serie completa resta nelle medie.
+   Migrazione Cloudflare D1 al go-live (punto 8), dove la finestra si
+   potrà allungare.
 7. **Nuove regioni** — una alla volta, priorità alle API documentate e
    permissive (Lombardia ARPA Socrata, Liguria CFMeteo, Umbria CKAN);
    quelle con rate limit severi seguiranno il modello Toscana

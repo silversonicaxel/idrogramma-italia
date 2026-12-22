@@ -48,11 +48,30 @@ def save_harvest(con: sqlite3.Connection, harvest: Harvest) -> int:
     )
 
     ts = now_iso()
+    # una riga per stazione solo quando le soglie CAMBIANO (verificato: non
+    # cambiano mai in pratica — ogni run di 30' ne scriveva 269 identiche,
+    # 55k righe di sola pancia). sitejson legge sempre la MAX(ts).
+    ultime = {
+        (r[0], r[1]): (r[2], r[3], r[4])
+        for r in con.execute(
+            """SELECT source, station_id, soglia1, soglia2, soglia3 FROM thresholds t
+               WHERE ts = (SELECT MAX(ts) FROM thresholds t2
+                           WHERE t2.source=t.source AND t2.station_id=t.station_id)"""
+        )
+    }
     con.executemany(
-        """INSERT OR IGNORE INTO thresholds
+        """INSERT INTO thresholds
              (source, station_id, ts, soglia1, soglia2, soglia3)
-           VALUES (:source, :station_id, :ts, :soglia1, :soglia2, :soglia3)""",
-        [s.__dict__ | {"ts": ts} for s in harvest.stations],
+           VALUES (:source, :station_id, :ts, :soglia1, :soglia2, :soglia3)
+           ON CONFLICT(source, station_id, ts) DO UPDATE SET
+             soglia1=excluded.soglia1, soglia2=excluded.soglia2,
+             soglia3=excluded.soglia3""",
+        [
+            s.__dict__ | {"ts": ts}
+            for s in harvest.stations
+            if ultime.get((s.source, s.station_id))
+            != (s.soglia1, s.soglia2, s.soglia3)
+        ],
     )
 
     before = con.execute("SELECT COUNT(*) FROM readings").fetchone()[0]

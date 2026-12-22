@@ -1,25 +1,23 @@
 """Ricalcolo notturno dei percentili: stazione x giorno dell'anno.
 
-Media giornaliera dei livelli, finestra ±7 giorni attorno al giorno
+Media giornaliera dei livelli (dalla tabella consolidata readings_daily,
+giorno civile Europe/Rome), finestra ±7 giorni attorno al giorno
 dell'anno (con wrap a cavallo di fine anno), quantili al 5%.
 Serve storia: finché il backfill non c'è, la tabella resta vuota e
 il sito mostra solo le soglie regionali.
 
-Il giorno di aggregazione è il giorno civile italiano (Europe/Rome),
-non UTC: le medie non hanno il gradino DST e confrontano con le
-statistiche che pubblicano ARPAV/Arpae.
-
-Le stazioni lago/diga (kind='lago_diga', quote d'invaso) restano fuori:
-il loro livello segue la regolazione dell'invaso, non l'idrologia.
+Le stazioni lago/diga (kind='lago_diga', quote d'invaso) non entrano
+in readings_daily: il loro livello segue la regolazione dell'invaso,
+non l'idrologia.
 """
 from __future__ import annotations
 
 import sqlite3
-from datetime import date, datetime
+from datetime import date
 from statistics import quantiles
 from zoneinfo import ZoneInfo
 
-ROME = ZoneInfo("Europe/Rome")
+ROME = ZoneInfo("Europe/Rome")   # esportata: retention la usa per consolidare
 
 WINDOW_DAYS = 7
 MIN_YEARS = 5     # anni distinti di storia, sotto non ha senso
@@ -27,21 +25,15 @@ MIN_OBS = 30      # osservazioni nella finestra (5 anni x ~15 giorni x copertura
 
 
 def _daily_means(con: sqlite3.Connection) -> dict[tuple[str, str], dict[str, float]]:
-    rows = con.execute(
-        """SELECT r.source, r.station_id, r.ts, r.level_m FROM readings r
-           JOIN stations s ON s.source=r.source AND s.station_id=r.station_id
-           WHERE r.level_m IS NOT NULL AND s.kind != 'lago_diga'"""
-    ).fetchall()
-    daily: dict[tuple[str, str], dict[str, list[float]]] = {}
-    for r in rows:
-        day = datetime.fromisoformat(r["ts"]).astimezone(ROME).date().isoformat()
-        daily.setdefault((r["source"], r["station_id"]), {}).setdefault(
-            day, []
-        ).append(r["level_m"])
-    return {
-        k: {d: sum(v) / len(v) for d, v in series.items()}
-        for k, series in daily.items()
-    }
+    """Medie giornaliere per stazione: {(source, sid) -> {day -> media}}.
+    Legge readings_daily, non i raw: e' il consolidato che sopravvive
+    alla retention e vale anche quando lo storico sara' lungo decenni."""
+    daily: dict[tuple[str, str], dict[str, float]] = {}
+    for r in con.execute(
+        "SELECT source, station_id, day, media FROM readings_daily"
+    ):
+        daily.setdefault((r["source"], r["station_id"]), {})[r["day"]] = r["media"]
+    return daily
 
 
 def recompute(con: sqlite3.Connection) -> int:

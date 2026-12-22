@@ -31,6 +31,20 @@ CREATE TABLE IF NOT EXISTS readings (
   PRIMARY KEY (source, station_id, ts)
 );
 
+-- Medie/min/max per stazione x giorno civile Europe/Rome: il consolidato
+-- che sopravvive alla retention dei raw (30 gg). I percentili leggono
+-- qui. day e' la data locale italiana, es. '2026-12-21'.
+CREATE TABLE IF NOT EXISTS readings_daily (
+  source     TEXT NOT NULL,
+  station_id TEXT NOT NULL,
+  day        TEXT NOT NULL,
+  n          INTEGER NOT NULL,
+  media      REAL NOT NULL,
+  minimo     REAL NOT NULL,
+  massimo    REAL NOT NULL,
+  PRIMARY KEY (source, station_id, day)
+);
+
 -- Percentili per stazione x giorno dell'anno (finestra ±7 gg, ricalcolo notturno).
 CREATE TABLE IF NOT EXISTS percentiles (
   source     TEXT NOT NULL,
