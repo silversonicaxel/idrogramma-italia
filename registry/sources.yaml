@@ -128,6 +128,9 @@ sources:
       Il feed e' denso (10'): il catch-up scrive solo la griglia oraria
       (slot :00) per non gonfiare il db. API E015 "REM" esclusa:
       condizioni d'uso che vietano la rielaborazione dei dati.
+      Soglie: Allegato 4 della D.G.R. XI/4114/2020, versione statica
+      in registry/soglie_lombardia.json (34 stazioni, mapping
+      nome-PDF->idsensore verificato a mano).
     licenza: >-
       CC0 1.0 (public domain) — dataset Socrata dati.lombardia.it;
       si cita comunque ARPA Lombardia per onestà verso il lavoro svolto
@@ -195,8 +198,12 @@ sources:
       Retry-After, da qualunque IP): il connector interroga a fette con
       rotazione (station_polls) e budget di tempo, la rete resta coperta
       in ~7h; le soglie idrometriche di riferimento 1 e 2 del CFR non
-      sono esposte dall'API (documenti PDF del CFR), da integrare
-      eventualmente in futuro (URL verificato)
+      sono esposte da nessun formato strutturato (verificato 22/12:
+      SIR grafico = PNG server-side; cfr.toscana.it ha lo stesso CMS ma
+      solo list/station, la legenda Livello 1/2 e' orfana; nessun
+      dataset open data); esistono solo nei PDF dei piani comunali —
+      non manutenibili, la Toscana resta senza allerta di soglia finche'
+      il CFR non pubblicera' le soglie in formato strutturato (URL verificato)
 
   - id: tre
     regione: Trentino

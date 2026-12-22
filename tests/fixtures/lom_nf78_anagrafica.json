@@ -30,5 +30,13 @@
   "provincia": "SO",
   "lng": "9.86",
   "lat": "46.21"
+ },
+ {
+  "idsensore": "8114",
+  "idstazione": "8",
+  "nomestazione": "Lodi v. X Maggio",
+  "provincia": "LO",
+  "lng": "9.57",
+  "lat": "45.31"
  }
 ]

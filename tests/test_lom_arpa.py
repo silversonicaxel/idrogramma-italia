@@ -68,9 +68,9 @@ def test_harvest_parse_risposta_reale(con, monkeypatch):
     conn = _connector(monkeypatch)
     h = conn.harvest(con)
 
-    # 4 sensori censiti, 3 con livello (Spriana e' in pausa: niente righe
-    # nella finestra, la stazione resta censita)
-    assert len(h.stations) == 4
+    # 5 sensori censiti, 3 con livello (Spriana e' in pausa: niente righe
+    # nella finestra; Lodi non e' nella fixture live)
+    assert len(h.stations) == 5
     assert len(h.readings) == 3
 
     staz = {s.station_id: s for s in h.stations}
@@ -100,6 +100,21 @@ def test_fuori_region_e_lago(con, monkeypatch):
     # l'imbarcadero di Bosisio (lago di Annone) legge la quota del lago
     assert staz["14170"].kind == "lago_diga"
     assert staz["3062"].kind == "fiume"
+
+
+def test_soglie_dgr_assegnate(con, monkeypatch):
+    """Le soglie arrivano dal file versionato (Allegato 4 DGR XI/4114/2020),
+    non dall'API: il connector le abbina per idsensore alla creazione."""
+    conn = _connector(monkeypatch)
+    h = conn.harvest(con)
+    staz = {s.station_id: s for s in h.stations}
+    # Lodi: soglia1 = 0.0 legittima (al livello dello zero idrometrico),
+    # 1.2 e 2.0 m s.z.i. nell'Allegato 4
+    lodi = staz["8114"]
+    assert (lodi.soglia1, lodi.soglia2, lodi.soglia3) == (0.0, 1.2, 2.0)
+    # il sensore fuori dal file resta senza soglie
+    assert staz["15"].soglia1 is None
+    assert "soglie DGR" in h.notes
 
 
 def test_catch_up_griglia_oraria_idempotente(con, monkeypatch):

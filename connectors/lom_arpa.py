@@ -20,6 +20,16 @@ trovata sul campo (22/12) e' un'altra:
   - licenza CC0: e' l'unica fonte che non richiede nemmeno attribuzione;
     la citiamo comunque per onesta' verso il lavoro di ARPA.
 
+Soglie di allertamento: non sono negli open data (verificato 22/12:
+catalogo Socrata senza dataset soglie; IRIS le ha commentate nel codice
+del grafico; SIDRO non espone GetCapabilities pubblici). L'unica fonte
+ufficiale e' l'Allegato 4 della D.G.R. XI/4114/2020: tabella statica,
+cambia solo con una nuova delibera. La teniamo versionata in
+registry/soglie_lombardia.json (mappa idsensore -> S1/S2/S3, m s.z.i.):
+33 stazioni, mapping nome-PDF -> idsensore verificato a mano; le righe
+senza corrispondenza certa (due Rivolta d'Adda ambigue, punti calcolati
+CSNO/Olona/Lura senza sensore dedicato) restano fuori per onesta'.
+
 Il feed e' denso (10'): la serie completa resterebbe nel db per i soliti
 30 giorni di retention, ma sono 12k righe/giorno. Il grafico del sito
 mostra comunque 1 punto/ora (collasso in sitejson): il catch-up qui
@@ -30,6 +40,7 @@ from __future__ import annotations
 
 import sqlite3
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import requests
@@ -41,6 +52,7 @@ PORTALE = "https://www.dati.lombardia.it"
 ANAGRAFICA_URL = f"{PORTALE}/resource/nf78-nj6b.json"
 LIVE_URL = f"{PORTALE}/resource/i95f-5avh.json"
 TIPOLOGIA_LIVELLO = "Livello Idrometrico"
+SOGLIE_FILE = Path(__file__).resolve().parent.parent / "registry" / "soglie_lombardia.json"
 
 ROMEO_TZ = ZoneInfo("Europe/Rome")   # 'data' del feed e' ora locale
 # il feed si aggiorna a burst con lag 1-3h: la finestra larga copre anche
@@ -80,6 +92,19 @@ class LomArpa(Connector):
         return resp.json()
 
     @staticmethod
+    def _soglie_dgr() -> dict[str, tuple]:
+        """idsensore -> (S1, S2, S3) dall'Allegato 4 DGR XI/4114/2020,
+        versionato in registry/soglie_lombardia.json (fonte statica:
+        cambia solo con una nuova delibera regionale)."""
+        import json
+
+        dati = json.loads(SOGLIE_FILE.read_text())
+        return {
+            sid: (v["s1"], v["s2"], v["s3"])
+            for sid, v in dati["stazioni"].items()
+        }
+
+    @staticmethod
     def _where_sensori(ids: list[str], da: str | None = None) -> str:
         lista = ",".join(f"'{i}'" for i in ids)
         where = f"idsensore in({lista})"
@@ -89,6 +114,7 @@ class LomArpa(Connector):
 
     def harvest(self, con: sqlite3.Connection) -> Harvest:
         sensori = self._sensori_idro()
+        soglie = self._soglie_dgr()
         da = (datetime.now(timezone.utc).replace(tzinfo=None)
               - HARVEST_FINESTRA)
         righe = self._live(self._where_sensori(
@@ -108,6 +134,7 @@ class LomArpa(Connector):
         stations, readings = [], []
         for s in sensori:
             sid = s["idsensore"]
+            g = soglie.get(sid, (None, None, None))
             stations.append(
                 Station(
                     source=self.source_id,
@@ -117,6 +144,9 @@ class LomArpa(Connector):
                     lon=float(s["lng"]),
                     kind=classifica_stazione(s["nomestazione"]),
                     regione=REGIONE_FUORI_LOM.get(s["provincia"]),
+                    soglia1=g[0],
+                    soglia2=g[1],
+                    soglia3=g[2],
                 )
             )
             if sid not in ultimo:
@@ -135,7 +165,8 @@ class LomArpa(Connector):
         return Harvest(
             stations=stations,
             readings=readings,
-            notes=f"{len(sensori)} sensori idro, {len(readings)} con livello",
+            notes=(f"{len(sensori)} sensori idro, {len(readings)} con livello, "
+                   f"soglie DGR: {len(soglie)}"),
         )
 
     def catch_up(self, con: sqlite3.Connection) -> int:

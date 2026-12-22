@@ -61,6 +61,9 @@ Attenzioni verificate: `data` è ora **locale italiana** (non UTC),
 `valore` in **cm** (→ m), la serie validate ufficiale è ferma al 2025;
 una stazione è il Po piemontese ripubblicato (Isola Sant'Antonio, AL).
 Catch-up a griglia oraria: il feed denso non gonfia il db.
+Soglie: Allegato 4 D.G.R. XI/4114/2020, versione statica in
+`registry/soglie_lombardia.json` (34 stazioni; mapping nome→sensore
+verificato a mano — non sono negli open data).
 
 **Emilia-Romagna** — portale AllertaMeteo. Endpoint JSON non documentato
 ufficialmente (`registry/sources.yaml` per dettagli e note); la variabile

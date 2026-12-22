@@ -19,9 +19,13 @@ API del portale sir.toscana.it, scoperta dal traffico della pagina
     passano a distanza di PAUSA_BASE e una sola run copre tutto.
   - nessun endpoint storico pubblico trovato -> nessun catch_up (il
     valore del dettaglio e' solo l'ultimo snapshot orario di ARPAV/CFR)
-  - soglie non esposte -> None (le soglie Toscana sono documenti del CFR,
-    da integrare eventualmente in futuro; i nomi tipo "Diga"/"Cassa" sono
-    classificati lago_diga da base.classifica_stazione)
+  - soglie non esposte -> None. Verificato 22/12 esaustivamente: niente
+    soglie nel portale SIR (grafico = PNG server-side), niente nel CMS
+    gemello cfr.toscana.it (actions.php = solo list/station, la legenda
+    "Livello 1/2" e' orfana, il parametro rt=1 e' ignorato), niente in
+    open data (dati.toscana.it). Le soglie CFR esistono solo nei PDF dei
+    piani comunali: non manutenibili, resta None finche' il CFR non le
+    pubblica in formato strutturato;
 """
 from __future__ import annotations
 
