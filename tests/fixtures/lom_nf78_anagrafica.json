@@ -1,0 +1,34 @@
+[
+ {
+  "idsensore": "3062",
+  "idstazione": "916",
+  "nomestazione": "Golasecca Miorina misuratore",
+  "provincia": "VA",
+  "lng": "8.7",
+  "lat": "45.9"
+ },
+ {
+  "idsensore": "8129",
+  "idstazione": "891",
+  "nomestazione": "ISOLA S.ANTONIO SS 211",
+  "provincia": "AL",
+  "lng": "8.822",
+  "lat": "45.035"
+ },
+ {
+  "idsensore": "14170",
+  "idstazione": "1341",
+  "nomestazione": "Bosisio Parini Imbarcadero",
+  "provincia": "LC",
+  "lng": "9.28",
+  "lat": "45.80"
+ },
+ {
+  "idsensore": "15",
+  "idstazione": "8",
+  "nomestazione": "Spriana Ponte sul Mallero",
+  "provincia": "SO",
+  "lng": "9.86",
+  "lat": "46.21"
+ }
+]

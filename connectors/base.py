@@ -19,9 +19,11 @@ from sqlite3 import Connection
 # segue la regolazione dell'invaso, non l'idrologia del fiume).
 # Word boundaries per non beccare "Pontelagoscuro" (ponte-lago-scuro);
 # "Torre del Lago" (LU) e' il canale emissario, non il lago: eccezione.
+# Imbarcadero/Lungolago: toponimi dei laghi lombardi (Bosisio, Oggiono).
 _LAGO_DIGA = re.compile(
     r"\b(?:lago|diga|invaso|cassa|casse|navigarda|serbatoio|sbarramento)\b"
-    r"|laghetto|ridracoli|suviana|molato\b",
+    r"|laghetto|ridracoli|suviana|molato\b"
+    r"|imbarcadero|lungolago",
     re.IGNORECASE,
 )
 _ECCEZIONI = re.compile(r"torre del lago", re.IGNORECASE)

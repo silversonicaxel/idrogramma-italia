@@ -13,16 +13,17 @@ from __future__ import annotations
 import argparse
 import sys
 
-from connectors import ErAllertaMeteo, TosSir, VeArpav
+from connectors import ErAllertaMeteo, LomArpa, TosSir, VeArpav
 from core import db, fonti, percentiles, retention, sitejson
 
 # Binding fonte -> connector. `enabled` rispecchia registry/sources.yaml.
 REGISTRY = {
     "er": ErAllertaMeteo,
+    "lom": LomArpa,
     "ve": VeArpav,
     "tos": TosSir,
 }
-ENABLED = ["er", "ve", "tos"]
+ENABLED = ["er", "lom", "ve", "tos"]
 
 
 def harvest(sources: list[str] | None = None) -> None:

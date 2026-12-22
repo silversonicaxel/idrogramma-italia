@@ -106,12 +106,31 @@ sources:
   - id: lom
     regione: Lombardia
     ente: ARPA Lombardia
-    tipo: JSON/CSV (open data Socrata — dati.lombardia.it)
-    stato: pianificata
-    portale: https://www.arpalombardia.it
+    tipo: JSON (open data Socrata — dati.lombardia.it)
+    stato: attiva
+    portale: https://www.dati.lombardia.it
+    endpoints:
+      anagrafica_sensori: https://www.dati.lombardia.it/resource/nf78-nj6b.json
+      valori_live: https://www.dati.lombardia.it/resource/i95f-5avh.json
+      serie_validate: https://www.dati.lombardia.it/resource/3e8b-w7ay.json
     note: >
-      sensori di livello idrometrico pubblicati in open data Socrata
-      (dati.lombardia.it): dataset per singolo sensore con API JSON e CSV
+      open data Socrata CC0. L'endpoint live "Dati sensori meteo"
+      (i95f-5avh) contiene TUTTI i sensori della rete, idrometrici
+      compresi: 86 sensori "Livello Idrometrico" dall'anagrafica
+      nf78-nj6b, cadenza 10 minuti, finestra rolling ~7 mesi, stato
+      VA=validato. ATTENZIONI verificate sul campo (22/12): 'data' e'
+      ora LOCALE italiana (non UTC come i floating timestamp Socrata
+      di solito: verificato col ciclo della radiazione solare) da
+      convertire; 'valore' in cm da dividere per 100; la serie validate
+      "Livello idrometrico dal 2021" (3e8b-w7ay) e' FERMA al 2025:
+      il live passa solo da i95f-5avh. Una stazione fuori regione
+      (Isola Sant'Antonio, prov. AL: Po piemontese ripubblicato).
+      Il feed e' denso (10'): il catch-up scrive solo la griglia oraria
+      (slot :00) per non gonfiare il db. API E015 "REM" esclusa:
+      condizioni d'uso che vietano la rielaborazione dei dati.
+    licenza: >-
+      CC0 1.0 (public domain) — dataset Socrata dati.lombardia.it;
+      si cita comunque ARPA Lombardia per onestà verso il lavoro svolto
 
   - id: mar
     regione: Marche

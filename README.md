@@ -6,16 +6,16 @@ storica dello stesso periodo dell'anno. Due estremi, un solo strumento:
 
 ## Stato
 
-Pipeline in tre regioni attive: Emilia-Romagna (AllertaMeteo/Arpae),
-Veneto (ARPAV) e Toscana (SIR), DB SQLite, motore percentili/soglie,
-sito statico React 19 + MapLibre + Plotly.
+Pipeline in quattro regioni attive: Emilia-Romagna (AllertaMeteo/Arpae),
+Lombardia (ARPA/Socrata), Veneto (ARPAV) e Toscana (SIR), DB SQLite,
+motore percentili/soglie, sito statico React 19 + MapLibre + Plotly.
 
-Su Actions ogni fonte ha la sua cadenza autonoma: `harvest` (er+ve)
+Su Actions ogni fonte ha la sua cadenza autonoma: `harvest` (er+lom+ve)
 ogni 30' dura ~25 s (una volta al giorno ~45 s: walk delle soglie
 ARPAV dai feed XML), `harvest-tos` ruota le stazioni SIR a fette
-(rate limit ~1 req/90s, copertura in ~7h), il nightly ricalcola i
-percentili. Una fonte che fallisce finisce in sources_health e non
-ferma le altre.
+(rate limit ~1 req/90s, copertura in ~7h), il nightly consolida le
+medie, applica la retention e ricalcola i percentili. Una fonte che
+fallisce finisce in sources_health e non ferma le altre.
 
 ## Quickstart
 
@@ -54,6 +54,14 @@ Regole del progetto:
 
 ## Fonti attive
 
+**Lombardia** — ARPA Lombardia, open data Socrata (dati.lombardia.it,
+licenza CC0). L'endpoint live "Dati sensori meteo" contiene anche gli
+86 sensori di livello idrometrico (cadenza 10', stato VA=validato).
+Attenzioni verificate: `data` è ora **locale italiana** (non UTC),
+`valore` in **cm** (→ m), la serie validate ufficiale è ferma al 2025;
+una stazione è il Po piemontese ripubblicato (Isola Sant'Antonio, AL).
+Catch-up a griglia oraria: il feed denso non gonfia il db.
+
 **Emilia-Romagna** — portale AllertaMeteo. Endpoint JSON non documentato
 ufficialmente (`registry/sources.yaml` per dettagli e note); la variabile
 `B13215` è il livello idrometrico. Dati forniti da Arpae — citare sempre
@@ -83,6 +91,7 @@ in `pipeline.py`.
 ## Attribuzione dati
 
 - **Emilia-Romagna**: dati Arpae / AllertaMeteo Regione ER — citare la fonte
+- **Lombardia**: dati ARPA Lombardia / dati.lombardia.it (CC0, public domain)
 - **Veneto**: dati ARPAV (CC BY 4.0) — citare la fonte
 - **Toscana**: dati Regione Toscana / SIR — citare la fonte
 - Bollettini di criticità nazionali: Protezione Civile (DPC)
@@ -127,9 +136,13 @@ in `pipeline.py`.
    Migrazione Cloudflare D1 al go-live (punto 8), dove la finestra si
    potrà allungare.
 7. **Nuove regioni** — una alla volta, priorità alle API documentate e
-   permissive (Lombardia ARPA Socrata, Liguria CFMeteo, Umbria CKAN);
-   quelle con rate limit severi seguiranno il modello Toscana
-   (rotazione a fette dentro il connector).
+   permissive. ~~Lombardia~~ **fatto (22/12/2026)**: open data Socrata
+   CC0, endpoint live `i95f-5avh` (dettagli in Fonti attive). Prossime:
+   Liguria (CFMeteo: dominio storico non risolto, ARPAL è una SPA),
+   Umbria (CKAN, API standard ma dataset da verificare); quelle con
+   rate limit severi seguiranno il modello Toscana (rotazione a fette
+   dentro il connector). NOTA (22/12): l'API E015 "REM" di ARPA
+   Lombardia è esclusa — condizioni d'uso che vietano la rielaborazione.
 8. **Go-live Cloudflare** — Pages + D1 + cron esterno deterministico
    (sostituisce lo scheduler GitHub, che drifta di ore).
 9. **Bot Telegram** per le allerte.
