@@ -95,13 +95,28 @@ sources:
 
   - id: lig
     regione: Liguria
-    ente: Centro Funzionale Meteo Idrografico Liguria
-    tipo: in studio
-    stato: pianificata
-    portale: https://www.regione.liguria.it
+    ente: Centro Funzionale Meteo Idrografico Liguria (OMIRL)
+    tipo: JSON (REST, senza chiavi)
+    stato: attiva
+    portale: https://omirl.regione.liguria.it
+    endpoints:
+      stazioni_livello: https://omirl.regione.liguria.it/Omirl/rest/stations/Idro
+      storico_stazione: https://omirl.regione.liguria.it/Omirl/rest/charts/csv/{shortCode}/Idro
     note: >
-      rete di monitoraggio idrometeo; il dominio storico cfmeteo.regione.liguria.it
-      risulta non risolto, si parte dal portale regionale
+      OMIRL e' l'osservatorio idrometeo regionale: app AngularJS NON
+      minificata, API aperte senza chiavi (scoperta 23/12 dai sorgenti
+      js/services). ~60 idrometri con lat/lon e ultimo valore in metri;
+      refDate e' ora locale senza offset (Europe/Rome); storico CSV per
+      stazione ~15 giorni a passo 15' (senza header, ';' separato,
+      slot senza dato = valore vuoto). Il feed ha stazioni congelate
+      da mesi (es. VZSAL fermo a gennaio): il ts dice la verita'.
+      Nessuna stazione fuori regione (la Lunigiana e' ligure). Nessuna
+      soglia esposta: resta None finche' il CFMI non pubblichera'
+      qualcosa di strutturato. Il dominio storico cfmeteo non risolve,
+      l'ARPAL e' una SPA: OMIRL e' la fonte. (URL verificato)
+    licenza: >-
+      Fonte: Regione Liguria — OMIRL (omirl.regione.liguria.it);
+      licenza non dichiarata per l'endpoint, citare la fonte
 
   - id: lom
     regione: Lombardia
@@ -215,11 +230,27 @@ sources:
 
   - id: umb
     regione: Umbria
-    ente: Regione Umbria — Centro Funzionale
-    tipo: CSV (open data CKAN)
-    stato: pianificata
+    ente: Regione Umbria — Servizio Idrografico
+    tipo: CSV (open data CKAN, dataset giornalieri)
+    stato: attiva
     portale: https://dati.regione.umbria.it
-    note: rete di monitoraggio idro-termo-pluviometrica, open data CC-BY (URL verificato)
+    endpoints:
+      livelli_giornalieri: https://dati.regione.umbria.it/dataset/e9caae06-bb74-425d-9d65-a0e56fc1a126/resource/53027c92-9ce3-4520-91d1-87303ccb4dd1/download/rilevazioni_idrometro_livello_anno_corrente_dati_giornalieri.csv
+    note: >
+      CSV giornaliero dei livelli idrometro: media/min/max per giorno,
+      ~52 sensori gia' geolocalizzati, si aggiorna ogni notte (~04:00)
+      MA il ritardo di pubblicazione varia: a dicembre 2026 l'ultimo
+      dato era fermo al 1/12 (tre settimane). Il pannello mostra la
+      data reale della lettura. Il dato e' una media giornaliera: la
+      lettura va a mezzogiorno del giorno civile Roma e l'intero
+      storico dell'anno finisce precompattato in readings_daily.
+      L'harvest gira SOLO nel nightly (il CSV cambia una volta al
+      giorno). Lago Trasimeno: pontili Polvese e Anguillara ->
+      lago_diga; Tresa/Ponte Tresa incerti, restano fiume. Nessuna
+      soglia esposta. (URL verificato)
+    licenza: >-
+      CC-BY — Regione Umbria / Servizio Idrografico
+      (dati.regione.umbria.it), citare la fonte
 
   - id: vda
     regione: Valle d'Aosta

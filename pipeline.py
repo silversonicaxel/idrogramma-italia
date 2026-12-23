@@ -13,17 +13,28 @@ from __future__ import annotations
 import argparse
 import sys
 
-from connectors import ErAllertaMeteo, LomArpa, TosSir, VeArpav
+from connectors import (
+    ErAllertaMeteo,
+    LigOmirl,
+    LomArpa,
+    TosSir,
+    UmbIdrografico,
+    VeArpav,
+)
 from core import db, fonti, percentiles, retention, sitejson
 
 # Binding fonte -> connector. `enabled` rispecchia registry/sources.yaml.
+# L'umb NON e' qui: il suo CSV giornaliero si scarica una volta al
+# giorno, nel nightly (vedi sotto).
 REGISTRY = {
     "er": ErAllertaMeteo,
+    "lig": LigOmirl,
     "lom": LomArpa,
     "ve": VeArpav,
     "tos": TosSir,
+    "umb": UmbIdrografico,
 }
-ENABLED = ["er", "lom", "ve", "tos"]
+ENABLED = ["er", "lig", "lom", "ve", "tos"]
 
 
 def harvest(sources: list[str] | None = None) -> None:
@@ -63,6 +74,17 @@ def nightly() -> None:
                 print(f"catch-up {source_id}: {recuperate} letture recuperate")
         except Exception as exc:
             print(f"catch-up {source_id} ERRORE: {exc}", file=sys.stderr)
+
+    # umb: il CSV giornaliero cambia una volta al giorno (~04:00):
+    # qui, non nella 30' (2.7 MB da scaricare per niente)
+    try:
+        h = REGISTRY["umb"]().harvest(con)
+        db.save_harvest(con, h)
+        db.save_health(con, "umb", ok=True, n_readings=len(h.readings))
+        print(f"[umb] OK: {h.notes}")
+    except Exception as exc:
+        db.save_health(con, "umb", ok=False, error=str(exc)[:500])
+        print(f"[umb] ERRORE: {exc}", file=sys.stderr)
 
     # consolidato e pulizia PRIMA dei percentili: il calcolo legge
     # readings_daily, non i raw

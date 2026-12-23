@@ -20,10 +20,12 @@ from sqlite3 import Connection
 # Word boundaries per non beccare "Pontelagoscuro" (ponte-lago-scuro);
 # "Torre del Lago" (LU) e' il canale emissario, non il lago: eccezione.
 # Imbarcadero/Lungolago: toponimi dei laghi lombardi (Bosisio, Oggiono).
+# Polvese/Anguillara: i pontili del Trasimeno (Umbria) — e Anguillara
+# Sabazia e' sul lago di Bracciano: il toponimo e' lacusto ovunque.
 _LAGO_DIGA = re.compile(
     r"\b(?:lago|diga|invaso|cassa|casse|navigarda|serbatoio|sbarramento)\b"
     r"|laghetto|ridracoli|suviana|molato\b"
-    r"|imbarcadero|lungolago",
+    r"|imbarcadero|lungolago|polvese|anguillara",
     re.IGNORECASE,
 )
 _ECCEZIONI = re.compile(r"torre del lago", re.IGNORECASE)

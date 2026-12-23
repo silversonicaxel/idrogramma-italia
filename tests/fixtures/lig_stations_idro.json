@@ -1,0 +1,47 @@
+[
+ {
+  "alt": 30,
+  "imgPath": "",
+  "increment": 0,
+  "lat": 44.14516,
+  "lon": 9.90434,
+  "municipality": "Vezzano Ligure",
+  "name": "Vezzano Ligure - Saliceti",
+  "otherHtml": "",
+  "refDate": "2026-01-29T10:30:00",
+  "shortCode": "VZSAL",
+  "stationId": 1,
+  "updateDateTime": null,
+  "value": 1.8199999999999998
+ },
+ {
+  "alt": 523,
+  "imgPath": "",
+  "increment": 0,
+  "lat": 44.31321,
+  "lon": 8.15981,
+  "municipality": "Murialdo",
+  "name": "Murialdo",
+  "otherHtml": "0",
+  "refDate": null,
+  "shortCode": "MURIA",
+  "stationId": 1,
+  "updateDateTime": "12/23/2026 09:52:10 PM",
+  "value": null
+ },
+ {
+  "alt": 270,
+  "imgPath": "",
+  "increment": 0,
+  "lat": 44.32323,
+  "lon": 9.61484,
+  "municipality": "Varese Ligure",
+  "name": "La Macchia",
+  "otherHtml": "0",
+  "refDate": "2026-12-23T21:45:00",
+  "shortCode": "LAMAC",
+  "stationId": 1,
+  "updateDateTime": null,
+  "value": -0.96
+ }
+]

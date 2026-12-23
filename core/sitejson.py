@@ -24,6 +24,20 @@ def _regione_fonti() -> dict[str, str]:
     return {s["id"]: s["regione"] for s in registro}
 
 
+# Finestra 'livello attuale' per fonte, in giorni. Default 2: sopra, il dato
+# e' stantio e il pallino deve sparire. L'umb pubblica un CSV GIORNALIERO
+# con ritardo variabile (3 settimane nel dic 2026): la sua finestra copre
+# il ritardo tipico — il pannello mostra la data reale della lettura, che
+# resta l'unica onesta fonte di verita' sulla freschezza.
+FINESTRE_GIORNI = {"umb": 30}
+FINESTRA_DEFAULT = 2
+
+# Serie del grafico: per l'umb serve la stessa finestra larga, altrimenti
+# il grafico resterebbe vuoto con il CSV in ritardo
+SERIE_GIORNI = {"umb": 30}
+SERIE_DEFAULT = SERIES_DAYS
+
+
 def build(con: sqlite3.Connection) -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     now = datetime.now(timezone.utc)
@@ -39,20 +53,23 @@ def build(con: sqlite3.Connection) -> None:
     latest = {
         (r["source"], r["station_id"]): r
         for r in con.execute(
-            """SELECT r.* FROM readings r
+            f"""SELECT r.* FROM readings r
                JOIN (SELECT source, station_id, MAX(ts) mts
                      FROM readings GROUP BY source, station_id) l
                  ON r.source=l.source AND r.station_id=l.station_id
                     AND r.ts=l.mts
-               WHERE r.ts >= datetime('now', '-2 days')"""
+               WHERE r.ts >= CASE r.source
+                 WHEN 'umb' THEN datetime('now', '-{FINESTRE_GIORNI["umb"]} days')
+                 ELSE datetime('now', '-{FINESTRA_DEFAULT} days') END"""
         )
     }
     series: dict[tuple[str, str], list] = {}
-    since = (now - timedelta(days=SERIES_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
     for r in con.execute(
-        "SELECT source, station_id, ts, level_m FROM readings "
-        "WHERE ts >= ? AND level_m IS NOT NULL ORDER BY ts",
-        (since,),
+        f"""SELECT source, station_id, ts, level_m FROM readings
+            WHERE ts >= CASE source
+              WHEN 'umb' THEN datetime('now', '-{SERIE_GIORNI["umb"]} days')
+              ELSE datetime('now', '-{SERIE_DEFAULT} days') END
+            AND level_m IS NOT NULL ORDER BY ts"""
     ):
         # Serie del grafico: 1 punto/ora (l'ultimo dell'ora, ts reale).
         # Le fonti snapshot (1-2 letture/giorno) non cambiano; le serie

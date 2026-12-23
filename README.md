@@ -6,16 +6,18 @@ storica dello stesso periodo dell'anno. Due estremi, un solo strumento:
 
 ## Stato
 
-Pipeline in quattro regioni attive: Emilia-Romagna (AllertaMeteo/Arpae),
-Lombardia (ARPA/Socrata), Veneto (ARPAV) e Toscana (SIR), DB SQLite,
-motore percentili/soglie, sito statico React 19 + MapLibre + Plotly.
+Pipeline in sei regioni attive: Emilia-Romagna (AllertaMeteo/Arpae),
+Liguria (OMIRL), Lombardia (ARPA/Socrata), Umbria (Servizio Idrografico),
+Veneto (ARPAV) e Toscana (SIR), DB SQLite, motore percentili/soglie,
+sito statico React 19 + MapLibre + Plotly.
 
-Su Actions ogni fonte ha la sua cadenza autonoma: `harvest` (er+lom+ve)
+Su Actions ogni fonte ha la sua cadenza autonoma: `harvest` (er+lig+lom+ve)
 ogni 30' dura ~25 s (una volta al giorno ~45 s: walk delle soglie
 ARPAV dai feed XML), `harvest-tos` ruota le stazioni SIR a fette
-(rate limit ~1 req/90s, copertura in ~7h), il nightly consolida le
-medie, applica la retention e ricalcola i percentili. Una fonte che
-fallisce finisce in sources_health e non ferma le altre.
+(rate limit ~1 req/90s, copertura in ~7h), il nightly scarica il CSV
+giornaliero umbro, consolida le medie, applica la retention e ricalcola
+i percentili. Una fonte che fallisce finisce in sources_health e non
+ferma le altre.
 
 ## Quickstart
 
@@ -53,6 +55,20 @@ Regole del progetto:
   (quando il formato cambia, il test fallisce prima della pipeline).
 
 ## Fonti attive
+
+**Liguria** — OMIRL, l'osservatorio idrometeo regionale
+(omirl.regione.liguria.it): API REST **aperte senza chiavi** trovate nei
+sorgenti JavaScript non minificati dell'app. ~60 idrometri con ultimo
+livello in metri (ora locale), storico CSV per stazione ~15 giorni a
+passo 15'. Il feed ha stazioni congelate da mesi: il ts dice la verità.
+Nessuna soglia esposta.
+
+**Umbria** — Servizio Idrografico regionale, open data CKAN (CC-BY):
+CSV giornaliero con media/min/max per ~52 idrometri, già geolocalizzato.
+Il ritardo di pubblicazione varia (a dicembre 2026: fermo al 1/12):
+il pannello mostra la data reale. Lo storico dell'anno arriva
+precompattato (giorni diretti in `readings_daily`); l'harvest gira solo
+nel nightly. Pontili del Trasimeno (Polvese, Anguillara) → lago/diga.
 
 **Lombardia** — ARPA Lombardia, open data Socrata (dati.lombardia.it,
 licenza CC0). L'endpoint live "Dati sensori meteo" contiene anche gli
@@ -94,7 +110,9 @@ in `pipeline.py`.
 ## Attribuzione dati
 
 - **Emilia-Romagna**: dati Arpae / AllertaMeteo Regione ER — citare la fonte
+- **Liguria**: dati Regione Liguria / OMIRL — citare la fonte
 - **Lombardia**: dati ARPA Lombardia / dati.lombardia.it (CC0, public domain)
+- **Umbria**: dati Regione Umbria / Servizio Idrografico (CC-BY)
 - **Veneto**: dati ARPAV (CC BY 4.0) — citare la fonte
 - **Toscana**: dati Regione Toscana / SIR — citare la fonte
 - Bollettini di criticità nazionali: Protezione Civile (DPC)
@@ -138,14 +156,14 @@ in `pipeline.py`.
    Il db si stabilizza a ~70 MB; la serie completa resta nelle medie.
    Migrazione Cloudflare D1 al go-live (punto 8), dove la finestra si
    potrà allungare.
-7. **Nuove regioni** — una alla volta, priorità alle API documentate e
-   permissive. ~~Lombardia~~ **fatto (22/12/2026)**: open data Socrata
-   CC0, endpoint live `i95f-5avh` (dettagli in Fonti attive). Prossime:
-   Liguria (CFMeteo: dominio storico non risolto, ARPAL è una SPA),
-   Umbria (CKAN, API standard ma dataset da verificare); quelle con
-   rate limit severi seguiranno il modello Toscana (rotazione a fette
-   dentro il connector). NOTA (22/12): l'API E015 "REM" di ARPA
-   Lombardia è esclusa — condizioni d'uso che vietano la rielaborazione.
+7. ~~**Nuove regioni**~~ — **fatte quelle permissive (22-23/12/2026)**:
+   Lombardia (open data Socrata CC0, endpoint live `i95f-5avh`), Liguria
+   (OMIRL: API REST aperte trovate nei sorgenti JS dell'app), Umbria
+   (CSV giornaliero CC-BY del Servizio Idrografico). Il progetto copre
+   ora 6 regioni, ~580 stazioni. Le candidate rimanenti del registry
+   (Valle d'Aosta, Marche, Trentino, Piemonte...) sono da indagare una
+   alla volta prima di prometterle. NOTA (22/12): l'API E015 "REM" di
+   ARPA Lombardia è esclusa — condizioni d'uso che vietano la rielaborazione.
 8. **Go-live Cloudflare** — Pages + D1 + cron esterno deterministico
    (sostituisce lo scheduler GitHub, che drifta di ore).
 9. **Bot Telegram** per le allerte.
